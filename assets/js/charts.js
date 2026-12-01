@@ -53,7 +53,7 @@
         { mark: { type: "rule", color: "#c9c5bc" }, encoding: { y: { datum: 0 } } },
         { mark: { type: "rule", strokeWidth: 1.4 },
           encoding: {
-            x: { field: "date", type: "temporal", title: null, axis: { format: "%Y" } },
+            x: { field: "date", type: "temporal", title: null, axis: { format: "%Y", tickCount: "year" } },
             y: { field: "ci_low", type: "quantitative" }, y2: { field: "ci_high" },
             color: { condition: { test: "datum.rel >= 0", value: TEAL }, value: GREY } } },
         { mark: { type: "point", filled: true, size: 45 },
@@ -89,7 +89,7 @@
       mark: { type: "geoshape", stroke: "#fff", strokeWidth: 0.8 },
       encoding: {
         color: { field: "pct_change", type: "quantitative", title: "% change",
-                 scale: { scheme: "blueorange", domainMid: 0, reverse: true }, legend: { orient: "left", gradientLength: 160 } },
+                 scale: { domainMid: 0, range: [TEAL, "#f4f1ea", WARM] }, legend: { orient: "left", gradientLength: 160 } },
         tooltip: [{ field: "properties.name", title: "Local authority" }, { field: "pct_change", title: "Change (%)" },
                   { field: "cas_2022", title: "Casualties 2022" }, { field: "cas_2024_25_avg", title: "Yearly average 2024-25" }]
       }
