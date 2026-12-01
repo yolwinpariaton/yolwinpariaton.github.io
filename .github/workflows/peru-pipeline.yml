@@ -1,6 +1,8 @@
 name: Peru violence pipeline
 
 # Data for the "Lethal violence in Peru" project page.
+# Downloads INEI reports, builds the chart data in peru/data, and keeps a copy of
+# the raw files on the peru-raw branch.
 
 on:
   workflow_dispatch:
@@ -28,13 +30,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install packages
-        run: pip install requests pandas pyarrow duckdb inei-microdatos openpyxl pyreadstat numpy scipy
-      - name: Probe sources
-        continue-on-error: true
-        run: echo skipped probe # python peru/analysis/00_probe.py 2>&1 | tee logs/peru_00_probe.log
+        run: pip install requests openpyxl pdfplumber
       - name: Fetch raw files
         continue-on-error: true
         run: python peru/analysis/01_fetch_raw.py 2>&1 | tee logs/peru_01_fetch_raw.log
+      - name: Build chart data
+        continue-on-error: true
+        run: python peru/analysis/02_build.py 2>&1 | tee logs/peru_02_build.log
       - name: Publish raw files to the peru-raw branch
         continue-on-error: true
         run: |

@@ -24,6 +24,8 @@ PDFS = {
     "victimizacion_2025.pdf": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2076/libro.pdf",
     "victimizacion_2024_cap01.pdf": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2013/cap01.pdf",
     # MININTER monthly police complaints report
+    "peru_distrital_simple.geojson": "https://raw.githubusercontent.com/juaneladio/peru-geojson/master/peru_distrital_simple.geojson",
+    "peru_departamental_simple.geojson": "https://raw.githubusercontent.com/juaneladio/peru-geojson/master/peru_departamental_simple.geojson",
     "sidpol_ene_2026.pdf": "https://cdn.www.gob.pe/uploads/document/file/9435842/7729200-reporte-de-denuncias-registradas-en-el-sidpol-a-enero-del-2026.pdf",
 }
 GOBPE_PAGES = {

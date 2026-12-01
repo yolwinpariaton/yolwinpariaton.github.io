@@ -68,7 +68,7 @@ for u in ["https://raw.githubusercontent.com/juaneladio/peru-geojson/master/peru
 r = get("https://www.geoboundaries.org/api/current/gbOpen/PER/ADM3/")
 print("  geoboundaries:", r.status_code if r is not None else "ERR", (r.text[:300] if r is not None else ""))
 
-print("== inei-microdatos (ENAPRES)")
+print("== inei-microdatos (ENAPRES catalogue check)")
 for cmd in [["inei-microdatos", "--help"], ["inei-microdatos", "list", "--survey", "enapres"]]:
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
