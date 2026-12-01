@@ -31,7 +31,19 @@ jobs:
         run: pip install requests pandas pyarrow duckdb inei-microdatos openpyxl pyreadstat numpy scipy
       - name: Probe sources
         continue-on-error: true
-        run: python peru/analysis/00_probe.py 2>&1 | tee logs/peru_00_probe.log
+        run: echo skipped probe # python peru/analysis/00_probe.py 2>&1 | tee logs/peru_00_probe.log
+      - name: Fetch raw files
+        continue-on-error: true
+        run: python peru/analysis/01_fetch_raw.py 2>&1 | tee logs/peru_01_fetch_raw.log
+      - name: Publish raw files to the peru-raw branch
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/rawbranch && cp -r peru/raw/. /tmp/rawbranch/ && cd /tmp/rawbranch
+          git init -q -b peru-raw
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Raw files ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" peru-raw
       - name: Commit results
         if: always()
         run: |
