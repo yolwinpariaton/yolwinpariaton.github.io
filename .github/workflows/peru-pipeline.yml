@@ -1,0 +1,59 @@
+name: Peru violence pipeline
+
+# Data for the "Lethal violence in Peru" project page.
+# Downloads INEI reports, builds the chart data in peru/data, and keeps a copy of
+# the raw files on the peru-raw branch.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 7 5 * *"   # monthly
+  push:
+    paths:
+      - "peru/analysis/**"
+      - ".github/workflows/peru-pipeline.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: peru-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install requests openpyxl pdfplumber
+      - name: Fetch raw files
+        continue-on-error: true
+        run: python peru/analysis/01_fetch_raw.py 2>&1 | tee logs/peru_01_fetch_raw.log
+      - name: Build chart data
+        continue-on-error: true
+        run: python peru/analysis/02_build.py 2>&1 | tee logs/peru_02_build.log
+      - name: Publish raw files to the peru-raw branch
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/rawbranch && cp -r peru/raw/. /tmp/rawbranch/ && cd /tmp/rawbranch
+          git init -q -b peru-raw
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Raw files ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" peru-raw
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add peru/data logs
+          if git diff --cached --quiet; then echo "No changes"; else
+            git commit -m "Peru pipeline run ${{ github.run_number }}"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

@@ -1,0 +1,58 @@
+== reachability
+  418 https://www.datosabiertos.gob.pe
+  200 https://www.inei.gob.pe
+  200 https://proyectos.inei.gob.pe/microdatos/
+  403 https://www.minsa.gob.pe/reunis/
+  403 https://cloud.minsa.gob.pe
+  200 https://www.gob.pe
+== CKAN search
+-- q=sinadef status 418
+   not json: <!DOCTYPE html><html style="height:100%;width:100%"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Server" content="CloudWAF" /><title id="title">访问被拦截！</title></head><body onload="bindall()" style="height:100%;width:100%;margin:0px;font-family:Microsoft
+-- q=fallecidos status 418
+   not json: <!DOCTYPE html><html style="height:100%;width:100%"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Server" content="CloudWAF" /><title id="title">访问被拦截！</title></head><body onload="bindall()" style="height:100%;width:100%;margin:0px;font-family:Microsoft
+-- q=defunciones status 418
+   not json: <!DOCTYPE html><html style="height:100%;width:100%"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Server" content="CloudWAF" /><title id="title">访问被拦截！</title></head><body onload="bindall()" style="height:100%;width:100%;margin:0px;font-family:Microsoft
+-- q=poblacion distrito status 418
+   not json: <!DOCTYPE html><html style="height:100%;width:100%"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Server" content="CloudWAF" /><title id="title">访问被拦截！</title></head><body onload="bindall()" style="height:100%;width:100%;margin:0px;font-family:Microsoft
+-- q=poblacion estimada status 418
+   not json: <!DOCTYPE html><html style="height:100%;width:100%"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Server" content="CloudWAF" /><title id="title">访问被拦截！</title></head><body onload="bindall()" style="height:100%;width:100%;margin:0px;font-family:Microsoft
+== try first resources of SINADEF datasets
+== boundaries
+  OK https://raw.githubusercontent.com/juaneladio/peru-geojson/master/peru_distrital_simple.geojson features=1834 props=[('OBJECTID', 1), ('IDDIST', '230110'), ('IDDPTO', '23'), ('IDPROV', '2301'), ('NOMBDIST', 'CORONEL GREGORIO ALBARRACIN LANCHIPA'), ('NOMBPROV', 'TACNA'), ('NOMBDEP', 'TACNA'), ('DCTO', 'LEY')]
+  OK https://raw.githubusercontent.com/juaneladio/peru-geojson/master/peru_departamental_simple.geojson features=25 props=[('NOMBDEP', 'AMAZONAS'), ('COUNT', 84), ('FIRST_IDDP', '01'), ('HECTARES', 3930646.567)]
+  geoboundaries: 404 {"error":"Boundary not found","key":"gb80/gbOpen/PER/ADM3/geoBoundaries-PER-ADM3-metaData.json"}
+== inei-microdatos (ENAPRES)
+$ inei-microdatos --help
+Usage: inei-microdatos [OPTIONS] COMMAND [ARGS]...
+
+  INEI Microdatos — programmatic access to Peru's national statistics
+  microdata.
+
+  Quick start:
+    inei-microdatos list --survey enaho
+    inei-microdatos download --survey endes --year-min 2024 --format CSV --dest ./data/
+    inei-microdatos read ./data/968-Modulo1629.zip --info
+    inei-microdatos aliases
+
+Options:
+  --version  Show the version and exit.
+  --help     Show this message and exit.
+
+Commands:
+  aliases   List available short survey aliases.
+  crawl     Crawl the INEI portal and build/update the local catalog.
+  docs      Download documentation files only (questionnaires,...
+  download  Download microdata files.
+  index     Build variable index for a survey (downloads modules in...
+  list      List surveys and their available data.
+  read      Read a module ZIP and show its contents.
+  search    Search for variables by name or label.
+  stats     Show catalog statistics.
+  track     Track a variable across years — shows when it appears,...
+
+
+$ inei-microdatos list --survey enapres
+  [Sta] ENCUESTA NACIONAL DE PROGRAMAS PRESUPUESTALES - ENAPRES
+        2010-2024 | 15 years | 204 modules | 387 docs
+
+

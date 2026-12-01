@@ -1,0 +1,51 @@
+name: Peru page preview
+
+# Renders the Peru page in headless Chromium and pushes screenshots to the
+# "peru-previews" branch, as a check that every chart and map loads.
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [previews, peru-previews, peru-raw]
+    paths:
+      - "projects/peru-violence.html"
+      - "assets/js/peru-charts.js"
+      - "peru/data/**"
+      - "tools/screenshot-peru.mjs"
+      - ".github/workflows/peru-preview.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: peru-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shoot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Serve site and take screenshots
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          node tools/screenshot-peru.mjs
+      - name: Publish to peru-previews branch
+        run: |
+          cd previews
+          git init -q -b peru-previews
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Peru previews for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" peru-previews

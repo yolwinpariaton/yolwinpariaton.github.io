@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lethal violence in Peru | Yolwin Pariaton</title>
+  <meta name="description" content="Where and how people are being killed in Peru, 2011 to 2025: official homicide data mapped to district level, with victimisation and extortion trends.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    .two-maps { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 860px) { .two-maps { grid-template-columns: 1fr; } }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <script src="/assets/js/peru-charts.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Yolwin Pariaton</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="article-head prose">
+    <p class="eyebrow">Public safety · Spatial analysis · Peru</p>
+    <h1>Lethal violence in Peru: where, how and who</h1>
+    <p class="lead">Peru's homicide rate has almost doubled since 2011, and the debate about it is often driven by numbers that disagree. This project goes back to the official, reconciled homicide records and maps them down to district level. It sets them next to what victims tell INEI's national survey.</p>
+    <div class="meta-row">
+      <div><strong>Methods</strong>Spatial analysis, concentration measures, survey indicators, PDF data extraction</div>
+      <div><strong>Tools</strong>Python (openpyxl, pdfplumber), Vega-Lite, GitHub Actions</div>
+      <div><strong>Data</strong>INEI and CEIC homicide records, ENAPRES survey, Ministerio Público, 2011 to 2025</div>
+    </div>
+  </div>
+
+  <section class="summary">
+    <h2>Key findings</h2>
+    <ul>
+      <li>The homicide rate rose from 5.4 per 100,000 people in 2011 to 10.1 in 2024, with a preliminary 10.7 for 2025. In 2024, 3,426 people were killed.</li>
+      <li>Violence is highly concentrated. Just <strong>36 districts</strong>, out of nearly 1,900, account for half of all victims. Lima and Callao alone account for 43%.</li>
+      <li>Overall crime has not grown. The share of urban residents who were victims of any crime fell from 30.8% in 2015 to 25.3% in 2025. What changed is how deadly crime has become: <strong>62% of victims are shot</strong>, and more than half are killed in the street.</li>
+      <li>Trust is falling. Among victims who did not report a crime, 45% now say reporting is "a waste of time", up from 27% in 2015.</li>
+      <li>Extortion complaints to prosecutors went from 1,640 in the first half of 2021 to 14,206 in the first half of 2025.</li>
+    </ul>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">10.1</div><div class="l">homicides per 100,000 people in 2024 (5.4 in 2011)</div></div>
+    <div class="kpi"><div class="v">36</div><div class="l">districts with half of all victims</div></div>
+    <div class="kpi"><div class="v">62%</div><div class="l">of victims killed with a firearm</div></div>
+    <div class="kpi"><div class="v">8.7×</div><div class="l">rise in extortion complaints, 2021 to 2025 (first halves)</div></div>
+  </div>
+
+  <div class="prose">
+    <h2>1. The homicide rate has almost doubled</h2>
+    <p>Peru publishes one official homicide figure, agreed between the police, prosecutors and INEI through the inter-agency crime statistics committee (CEIC). It counts deaths linked to intentional crimes, one victim at a time. That makes it more reliable than any single institution's count, and it is the series used here.</p>
+    <p>The rate climbed steadily through the 2010s, dropped during the 2020 lockdown, and then jumped. Since 2022 it has risen every year.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Homicides per 100,000 people, Peru, 2011 to 2025</p>
+    <p class="fig-sub">Official CEIC series. The 2025 value is preliminary and drawn as an open circle.</p>
+    <div class="chart" data-chart="pe-national" role="img" aria-label="Line chart: the homicide rate rises from 5.4 in 2011 to 10.1 in 2024, with a dip to 5.8 in 2020 and a preliminary 10.7 in 2025."></div>
+    <figcaption>INEI revised its counting method from 2019, so the two parts of the line are close but not strictly comparable. Source: INEI, <em>Homicidios en el Perú, contándolos uno a uno</em> and <em>Muertes violentas asociadas a hechos delictivos dolosos, 2022-2024</em>; 2025 preliminary rate announced by INEI.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>2. Where people are killed</h2>
+    <p>Rates vary about sixfold between departments. In 2024 the highest were in Callao (20.3 per 100,000), Tumbes (18.0), Madre de Dios (17.8) and La Libertad (16.1). The lowest were in Loreto (3.4) and Ayacucho (4.3). The highest rates are on the coast, especially the north coast and the Lima region, but Madre de Dios, Pasco and Puno also stand out.</p>
+  </div>
+
+  <div class="two-maps">
+    <figure style="margin-top:.5rem">
+      <p class="fig-title">Homicide rate by department, 2024</p>
+      <p class="fig-sub">Per 100,000 people. Hover for 2022 and the number of victims.</p>
+      <div class="chart" data-chart="pe-dept-map" role="img" aria-label="Map of Peru by department. The darkest areas are Callao, Tumbes, Madre de Dios and La Libertad."></div>
+      <figcaption>Lima is shown as one department (12.2). INEI also splits it into Lima Metropolitana (11.8) and Región Lima (15.8).</figcaption>
+    </figure>
+    <figure style="margin-top:.5rem">
+      <p class="fig-title">Change between 2022 and 2024</p>
+      <p class="fig-sub">Grey dot: 2022. Coloured dot: 2024.</p>
+      <div class="chart" data-chart="pe-dept-change" role="img" aria-label="Dumbbell chart by department showing rises in 15 areas and falls in 11."></div>
+      <figcaption>Rates rose in 15 of 26 areas. Pasco and Moquegua more than doubled; Madre de Dios fell but is still among the highest.</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <p class="fig-title">The 15 provinces with the highest homicide rates, 2024</p>
+    <p class="fig-sub">Per 100,000 people. INEI publishes provincial rates where there are enough cases.</p>
+    <div class="chart" data-chart="pe-provinces" role="img" aria-label="Bar chart of provinces. Virú in La Libertad is far above the rest at 57.4."></div>
+    <figcaption>Virú, an agro-export province in La Libertad, had 57.4 homicides per 100,000 people in 2024, nearly six times the national rate and up from 21.0 in 2022.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>3. A few districts carry most of the burden</h2>
+    <p>INEI's annex lists every death by the district where it happened. In 2024, people were killed in 546 districts. But half of all victims died in just 36 of them: 20 in Lima and Callao, 10 in La Libertad and Piura, and 3 in Puno. They include two gold-mining provinces: Pataz in La Libertad and San Antonio de Putina in Puno.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Homicide victims by district, 2024</p>
+    <p class="fig-sub">Each circle is a district, sized by the number of victims. Hover for 2022 to 2024.</p>
+    <div class="chart" data-chart="pe-district-bubbles" role="img" aria-label="Map of Peru with circles by district. The largest circles cluster in Lima and Callao, with others along the north coast in Trujillo, Piura and Chiclayo."></div>
+    <figcaption>21 districts created recently are missing from the boundary file, so 80 of the 3,426 victims (2.3%) are not drawn. Source: INEI, <em>Muertes violentas asociadas a hechos delictivos dolosos, 2022-2024</em>, statistical annex, table 14.</figcaption>
+  </figure>
+
+  <div class="two-maps">
+    <figure style="margin-top:.5rem">
+      <p class="fig-title">How concentrated is it?</p>
+      <p class="fig-sub">Share of all 2024 victims accounted for by the districts with the most homicides.</p>
+      <div class="chart" data-chart="pe-concentration" role="img" aria-label="Curve rising steeply: 36 districts account for 50 percent of victims."></div>
+      <figcaption>The curve rises steeply at first: a short list of districts accounts for most of the violence.</figcaption>
+    </figure>
+    <figure style="margin-top:.5rem">
+      <p class="fig-title">Lima and Callao, victims by district, 2024</p>
+      <p class="fig-sub">Number of homicide victims.</p>
+      <div class="chart" data-chart="pe-lima-homicides" role="img" aria-label="Map of Lima and Callao districts. San Juan de Lurigancho, Callao and Comas are darkest."></div>
+      <figcaption>San Juan de Lurigancho (174), Callao (151) and Comas (109) had the most victims. These are also among the most populous districts, so counts and rates tell different stories.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <h2>4. How and who</h2>
+    <p>The way people are killed has shifted towards the signature of organised crime. Most victims are shot, more are killed in public, and contract killings (<em>sicariato</em>) are a growing share.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">How victims were killed, share of all victims</p>
+    <p class="fig-sub">Percent of victims each year, 2022 to 2024.</p>
+    <div class="chart" data-chart="pe-profile" role="img" aria-label="Three small bar charts: firearm share rises from 59.6 to 61.9 percent, street killings from 47.1 to 53.9 percent, sicariato from 10.1 to 12.8 percent."></div>
+    <figcaption>For about a quarter of victims the weapon is not recorded, so the firearm share is a minimum.</figcaption>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Victims by age, 2024</p>
+    <div class="chart" data-chart="pe-age" role="img" aria-label="Bar chart by age group: 34 percent of victims are aged 15 to 29 and 33 percent are 30 to 44."></div>
+    <figcaption>Two in three victims are aged 15 to 44, and 84% are men. Source: INEI statistical annex, tables 2, 3, 5, 6 and 8.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>5. Crime did not rise. It became deadlier.</h2>
+    <p>Homicides are the most visible crime, but they are rare. For a broader picture, INEI surveys urban Peru every year and asks people whether they were victims of any crime: theft, robbery, threats, fraud, extortion and more. The two series move in opposite directions.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Homicides and overall victimisation, 2015 = 100</p>
+    <p class="fig-sub">Homicide rate (official CEIC series) and the share of urban residents aged 15 and over who were victims of any crime in the past 12 months (ENAPRES).</p>
+    <div class="chart" data-chart="pe-two-trends" role="img" aria-label="Line chart: the homicide index rises to about 149 by 2025 while the victimisation index falls to about 82."></div>
+    <figcaption>Victimisation fell from 30.8% to 25.3% between 2015 and 2025, while the homicide rate rose by about half. From 2024 INEI's victimisation figure also includes attempted extortion, which pushes it up slightly.</figcaption>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Share of urban residents who were victims of a crime, 2025</p>
+    <p class="fig-sub">Percent of people aged 15 and over, urban areas only.</p>
+    <div class="chart" data-chart="pe-vict-map" role="img" aria-label="Map of Peru: victimisation is highest in Arequipa, Puno and Cusco and lowest in Cajamarca, Lambayeque and Tumbes."></div>
+    <figcaption>The map of everyday crime looks very different from the homicide map. Arequipa (33.5%), Puno (31.7%) and Cusco (31.5%) have the most victims, yet Arequipa and Cusco have homicide rates below the national average. Tumbes has one of the highest homicide rates but one of the lowest victimisation rates (15.5%). For Lima the map shows Lima Metropolitana. Source: INEI, <em>Victimización en el Perú 2025</em>.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>6. Why victims stop reporting</h2>
+    <p>Most crimes never reach the police. INEI asks victims who did not report why not. The answer has changed over the decade: "it is a waste of time" has become the main reason by far.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Main reasons for not reporting a crime, urban Peru, 2015 to 2025</p>
+    <p class="fig-sub">Percent of victims who did not report.</p>
+    <div class="chart" data-chart="pe-reasons" role="img" aria-label="Line chart: 'waste of time' rises from 27 to 45 percent; other reasons are flat or falling."></div>
+    <figcaption>This matters for every crime figure built on complaints. When fewer people bother to report, falling complaint numbers can reflect lost trust rather than less crime. Source: INEI, <em>Victimización en el Perú 2025</em>, table 1.11.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>7. Extortion</h2>
+    <p>Extortion, often against bus drivers, shopkeepers and small businesses, has become the crime most associated with the current crisis. Complaints to the Ministerio Público grew almost ninefold in four years.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Extortion complaints to prosecutors, by half-year</p>
+    <div class="chart" data-chart="pe-extortion-trend" role="img" aria-label="Bar chart: complaints rise from 1,640 in the first half of 2021 to 14,206 in the first half of 2025."></div>
+    <figcaption>Source: Ministerio Público, published in INEI, <em>Estadísticas de la Criminalidad, Seguridad Ciudadana y Violencia</em>, first half of 2025.</figcaption>
+  </figure>
+
+  <div class="two-maps">
+    <figure style="margin-top:.5rem">
+      <p class="fig-title">Extortion complaints by department</p>
+      <p class="fig-sub">Per 10,000 people, January to June 2025.</p>
+      <div class="chart" data-chart="pe-extortion-map" role="img" aria-label="Map: extortion rates are highest in La Libertad, Piura, Tumbes and Lima."></div>
+      <figcaption>La Libertad (8.9), Piura (7.1), Tumbes (6.9) and Lima (5.8) lead. The national average rose from 3.2 to 4.1 in a year.</figcaption>
+    </figure>
+    <figure style="margin-top:.5rem">
+      <p class="fig-title">Extortion complaints in Lima and Callao</p>
+      <p class="fig-sub">Per 10,000 people, January to June 2025. Callao is not covered by this table, and Santa Anita is missing from the boundary file.</p>
+      <div class="chart" data-chart="pe-lima-extortion" role="img" aria-label="Map of Lima districts: the historic centre, Cercado de Lima, has by far the highest extortion rate."></div>
+      <figcaption>The district of Lima (the historic centre) jumped from 7.3 to 22.1, the largest increase in the capital. Los Olivos, Comas and Carabayllo in the north also rose sharply.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <h2>What this means for policy</h2>
+    <p>These conclusions follow from the data above. They are not an evaluation of any specific programme.</p>
+    <ol>
+      <li><strong>Focus on places, not the whole country.</strong> With half of all victims in 36 districts, resources spread evenly across the map will be spread thin. Problem-oriented policing and prevention in a short list of districts, measured against clear targets, is more likely to move the national rate than blanket measures.</li>
+      <li><strong>Treat firearms as a priority.</strong> Six in ten victims are shot. Tracing illegal guns and ammunition, and controlling how weapons leave legal channels, goes after the main instrument of lethal violence.</li>
+      <li><strong>Rebuild the reason to report.</strong> If nearly half of non-reporting victims think it is a waste of time, complaint counts will keep falling regardless of what happens to crime. Visible follow-up on reports, especially extortion, is both a service and a data fix.</li>
+      <li><strong>Judge progress by deaths and surveys, not complaints.</strong> Homicide records and the victimisation survey are the most reliable measures available. Complaint numbers should be read as a measure of reporting.</li>
+      <li><strong>Open the data.</strong> Police complaint records (SIDPOL) were classified as reserved in 2025. Anonymised district by month counts would cost little and would let researchers test which policies work.</li>
+    </ol>
+
+    <h2>About the data</h2>
+    <ul>
+      <li><strong>Homicides</strong> are the official CEIC figures: deaths linked to intentional crimes, reconciled between the police, prosecutors and INEI. District detail is available for 2022 to 2024; the 2025 national rate is preliminary.</li>
+      <li><strong>Victimisation</strong> comes from ENAPRES, which covers urban areas only. Results are INEI's published estimates; differences of a point or two between departments may not be significant.</li>
+      <li><strong>Extortion</strong> figures are complaints to the Ministerio Público, which measure reporting, not total extortion.</li>
+      <li><strong>What I could not use.</strong> The death certificate registry (SINADEF) and the national open data portal block automated downloads from the servers this pipeline runs on, and police complaint microdata is now reserved. The project is built entirely on INEI's published tables.</li>
+      <li><strong>Maps</strong> use district boundaries from an open repository based on INEI cartography. 21 recently created districts are missing, as noted under the district map.</li>
+    </ul>
+
+    <h2>Reproduce it</h2>
+    <p>A <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/.github/workflows/peru-pipeline.yml">GitHub Actions workflow</a> downloads the INEI reports and annex, then a <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/peru/analysis/02_build.py">Python script</a> reads the Excel annex, extracts the tables from the PDFs with pdfplumber, checks the totals (the district counts add up to the national 3,426) and writes the small files the charts use.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>INEI, <a href="https://www.gob.pe/institucion/inei/informes-publicaciones/8310167-peru-muertes-violentas-asociadas-a-hechos-delictivos-dolosos-2022-2024">Perú: Muertes violentas asociadas a hechos delictivos dolosos, 2022-2024</a>, report and statistical annex</li>
+      <li>INEI, <a href="https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1869/libro.pdf">Homicidios en el Perú, contándolos uno a uno, 2019 y 2020</a></li>
+      <li>INEI, <a href="https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2076/libro.pdf">Victimización en el Perú 2025</a> (ENAPRES)</li>
+      <li>INEI, <a href="https://www.inei.gob.pe/media/MenuRecursivo/boletines/seguridad-i-semestre-2025.pdf">Estadísticas de la Criminalidad, Seguridad Ciudadana y Violencia, primer semestre 2025</a></li>
+      <li>INEI, 2025 preliminary homicide rate, as reported by <a href="https://rpp.pe/peru/actualidad/ejecutivo-presento-balance-sobre-casos-de-homicidio-y-sicariato-en-el-pais-que-dicen-especialistas-noticia-1672903">RPP</a></li>
+      <li>District and department boundaries: <a href="https://github.com/juaneladio/peru-geojson">juaneladio/peru-geojson</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Yolwin Pariaton</span>
+    <span><a href="mailto:yolwinpariaton@gmail.com">yolwinpariaton@gmail.com</a> · <a href="https://www.linkedin.com/in/yolwin-pariaton-zurita-548867112/">LinkedIn</a> · <a href="https://github.com/yolwinpariaton">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
