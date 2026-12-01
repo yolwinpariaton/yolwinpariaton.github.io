@@ -157,8 +157,9 @@
                   { calculate: "datum.rows.category", as: "category" }, { calculate: "datum.rows.year", as: "year" }, { calculate: "datum.rows.pct", as: "pct" },
                   { filter: "(datum.k == 'weapon' && datum.category == 'Arma de fuego') || (datum.k == 'type' && datum.category == 'Sicariato') || (datum.k == 'place' && datum.category == 'Vía pública')" },
                   { calculate: "{'weapon':'Killed with a firearm','type':'Classified as contract killing (sicariato)','place':'Killed in the street'}[datum.k]", as: "label" }],
-      facet: { column: { field: "label", type: "nominal", title: null, sort: ["Killed with a firearm", "Killed in the street", "Classified as contract killing (sicariato)"],
-                         header: { labelFontSize: 13, labelFontWeight: 600, labelColor: INK, labelLimit: 260 } } },
+      facet: { field: "label", type: "nominal", title: null, sort: ["Killed with a firearm", "Killed in the street", "Classified as contract killing (sicariato)"],
+               header: { labelFontSize: 13, labelFontWeight: 600, labelColor: INK, labelLimit: 260 } },
+      columns: 3,
       spec: {
         width: 200, height: 200,
         layer: [
@@ -311,7 +312,12 @@
       spec = await prepare(id, spec);
       const full = Object.assign({ $schema: "https://vega.github.io/schema/vega-lite/v5.json", config: config,
                                    autosize: { type: "fit-x", contains: "padding" } }, spec);
-      if (spec.facet) delete full.autosize;
+      if (spec.facet) {
+        delete full.autosize;
+        const w = el.clientWidth || 600;
+        full.columns = w < 640 ? 1 : 3;
+        full.spec.width = Math.max(160, Math.floor((w - 90) / full.columns) - 30);
+      }
       await vegaEmbed(el, full, { actions: { export: true, source: false, compiled: false, editor: false }, renderer: "svg" });
     } catch (err) {
       el.innerHTML = '<p class="muted small">Chart could not load.</p>';
