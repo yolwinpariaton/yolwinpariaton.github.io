@@ -1,0 +1,22 @@
+desktop / charts 
+desktop /projects/ charts 
+desktop /projects/wales-20mph.html [warning] WARN Dropping "fit-y" because spec has discrete height.
+desktop /projects/wales-20mph.html charts wales-trend:ok wales-event:ok wales-robust:ok wales-map:ok
+desktop /projects/london-cyclists.html [warning] WARN Dropping "fit-y" because spec has discrete height.
+desktop /projects/london-cyclists.html [warning] WARN Dropping "fit-y" because spec has discrete height.
+desktop /projects/london-cyclists.html [warning] WARN Domains that should be unioned has conflicting sort properties. Sort will be set to true.
+desktop /projects/london-cyclists.html charts ldn-map:ok ldn-importance:ok ldn-effects:ok ldn-rates:ok ldn-hours:ok
+desktop /projects/latin-america-urbanisation.html charts latam-map:ok latam-trend:ok latam-scatter:ok
+desktop /portfolio/ charts sql-heatmap:ok sql-roaduser:ok ons-prices-pay:ok ons-real-pay:ok ft-original:ok ft-redesign:ok
+desktop /cv.html charts 
+mobile / charts 
+mobile /projects/ charts 
+mobile /projects/wales-20mph.html [warning] WARN Dropping "fit-y" because spec has discrete height.
+mobile /projects/wales-20mph.html charts wales-trend:ok wales-event:ok wales-robust:ok wales-map:ok
+mobile /projects/london-cyclists.html [warning] WARN Dropping "fit-y" because spec has discrete height.
+mobile /projects/london-cyclists.html [warning] WARN Dropping "fit-y" because spec has discrete height.
+mobile /projects/london-cyclists.html [warning] WARN Domains that should be unioned has conflicting sort properties. Sort will be set to true.
+mobile /projects/london-cyclists.html charts ldn-map:ok ldn-importance:ok ldn-effects:ok ldn-rates:ok ldn-hours:ok
+mobile /projects/latin-america-urbanisation.html charts latam-map:ok latam-trend:ok latam-scatter:ok
+mobile /portfolio/ charts sql-heatmap:ok sql-roaduser:ok ons-prices-pay:ok ons-real-pay:ok ft-original:ok ft-redesign:ok
+mobile /cv.html charts 
