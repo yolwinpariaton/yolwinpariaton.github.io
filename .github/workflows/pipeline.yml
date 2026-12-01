@@ -1,0 +1,101 @@
+name: Data pipeline
+
+# Downloads the raw data, runs the analysis in Python, SQL and R,
+# and commits the small processed files the website reads.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 3 * *"   # monthly refresh
+  push:
+    paths:
+      - "analysis/**"
+      - ".github/workflows/pipeline.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: analysis/requirements.txt
+
+      - name: Install Python packages
+        run: pip install -r analysis/requirements.txt
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::fixest
+            any::data.table
+            any::jsonlite
+
+      - name: Road safety data (DfT STATS19)
+        id: stats19
+        continue-on-error: true
+        run: python analysis/01_fetch_stats19.py 2>&1 | tee logs/01_fetch_stats19.log
+
+      - name: Boundaries (ONS Open Geography)
+        continue-on-error: true
+        run: python analysis/02_boundaries.py 2>&1 | tee logs/02_boundaries.log
+
+      - name: Wales panel
+        if: steps.stats19.outcome == 'success'
+        continue-on-error: true
+        run: python analysis/03_wales_panel.py 2>&1 | tee logs/03_wales_panel.log
+
+      - name: Wales difference-in-differences (R)
+        if: steps.stats19.outcome == 'success'
+        continue-on-error: true
+        run: Rscript analysis/04_wales_did.R 2>&1 | tee logs/04_wales_did.log
+
+      - name: London cyclist model
+        if: steps.stats19.outcome == 'success'
+        continue-on-error: true
+        run: python analysis/05_london_cyclists.py 2>&1 | tee logs/05_london_cyclists.log
+
+      - name: SQL queries
+        if: steps.stats19.outcome == 'success'
+        continue-on-error: true
+        run: python analysis/06_sql_queries.py 2>&1 | tee logs/06_sql_queries.log
+
+      - name: Latin America (World Bank API)
+        continue-on-error: true
+        run: python analysis/07_latam_worldbank.py 2>&1 | tee logs/07_latam_worldbank.log
+
+      - name: UK prices and pay (ONS)
+        continue-on-error: true
+        run: python analysis/08_ons_prices_pay.py 2>&1 | tee logs/08_ons_prices_pay.log
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data logs
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update data from pipeline run ${{ github.run_number }}"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
