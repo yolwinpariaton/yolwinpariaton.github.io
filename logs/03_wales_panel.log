@@ -1,0 +1,18 @@
+      collisions  casualties
+year                        
+2016      128208    170418.0
+2017      122820    161499.0
+2018      116190    152157.0
+2019      111748    145449.0
+2020       87334    110559.0
+2021       97173    123089.0
+2022      101854    129836.0
+2023      100007    127146.0
+2024       96724    122499.0
+2025       97391    122311.0
+country
+England    282
+Wales       22
+Name: la_code, dtype: int64
+validation {'wales_casualties_2023q4_2024q3': np.float64(4021.0), 'wales_casualties_2022q4_2023q3': np.float64(4563.0), 'pct_change': np.float64(-11.9)}
+wrote data/wales/descriptives.json (8.9 kB)

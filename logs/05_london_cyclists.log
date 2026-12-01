@@ -1,0 +1,15 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shap/explainers/_tree.py:578: UserWarning: LightGBM binary classifier with TreeExplainer shap values output has changed to a list of ndarray
+  warnings.warn(
+25,707 cyclist casualties in London; years [np.int32(2021), np.int32(2022), np.int32(2023), np.int32(2024), np.int32(2025)]
+      size      mean
+year                
+2021  5283  0.189097
+2022  5092  0.201689
+2023  4797  0.195747
+2024  4863  0.203784
+2025  5672  0.211566
+{'train_years': '2021 to 2024', 'test_year': 2025, 'n_train': 20035, 'n_test': 5672, 'best_iterations': 75, 'ksi_rate_test': np.float64(0.212), 'lightgbm': {'roc_auc': 0.651, 'avg_precision': 0.315}, 'logistic': {'roc_auc': 0.65, 'avg_precision': 0.316}, 'top20_ksi_rate': np.float64(0.336), 'top20_share_of_ksi': np.float64(0.318)}
+wrote data/london/model.json (10.1 kB)
+wrote data/london/ksi_points.json (281.9 kB)
