@@ -146,7 +146,8 @@ def main():
     fit, val = train[train.year < test_year - 1], train[train.year == test_year - 1]
     params = dict(objective="binary", learning_rate=0.03, num_leaves=15, min_child_samples=80,
                   subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=2.0,
-                  n_estimators=2000, verbose=-1, random_state=42)
+                  n_estimators=2000, verbose=-1, random_state=42,
+                  deterministic=True, force_row_wise=True, n_jobs=1)
     probe = lgb.LGBMClassifier(**params)
     probe.fit(fit[X_cols], fit.ksi, eval_set=[(val[X_cols], val.ksi)], eval_metric="auc",
               callbacks=[lgb.early_stopping(100, verbose=False)])
