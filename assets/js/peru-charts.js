@@ -18,31 +18,32 @@
     "pe-national": {
       data: { url: D("homicides.json"), format: { property: "national" } },
       width: W, height: 330,
+      encoding: { x: { field: "year", type: "quantitative", title: null, scale: { domain: [2010.6, 2025.4], zero: false, nice: false },
+                       axis: { format: "d", values: [2011, 2013, 2015, 2017, 2019, 2021, 2023, 2025], labelAngle: 0 } } },
       layer: [
-        { mark: { type: "rect", color: "#f4f1ea" }, data: { values: [{ a: 2019.5, b: 2020.5 }] },
-          encoding: { x: { field: "a", type: "quantitative" }, x2: { field: "b" } } },
-        { mark: { type: "text", fontSize: 11, color: "#5d6166", dy: -150 }, data: { values: [{ x: 2020, t: "Lockdown" }] },
-          encoding: { x: { field: "x", type: "quantitative" }, text: { field: "t" } } },
-        { mark: { type: "rule", color: "#c9c5bc", strokeDash: [3, 3] }, data: { values: [{ x: 2018.5 }] },
-          encoding: { x: { field: "x", type: "quantitative" } } },
-        { mark: { type: "text", fontSize: 11, color: "#5d6166", align: "right", dx: -4, dy: 125 }, data: { values: [{ x: 2018.5, t: "INEI revised its method from 2019" }] },
-          encoding: { x: { field: "x", type: "quantitative" }, text: { field: "t" } } },
+        { data: { values: [{ year: 2019.6, year2: 2020.4 }] }, mark: { type: "rect", color: "#f1ede4" },
+          encoding: { x2: { field: "year2" } } },
+        { data: { values: [{ year: 2020, t: "Lockdown" }] }, mark: { type: "text", fontSize: 11, color: "#5d6166", y: 12 },
+          encoding: { text: { field: "t" } } },
+        { data: { values: [{ year: 2018.5 }] }, mark: { type: "rule", color: "#c9c5bc", strokeDash: [3, 3] } },
+        { data: { values: [{ year: 2018.4, t: "Revised method from 2019" }] }, mark: { type: "text", fontSize: 11, color: "#5d6166", align: "right", y: 316 },
+          encoding: { text: { field: "t" } } },
         { transform: [{ filter: "datum.method != 'preliminary'" }],
           mark: { type: "line", color: RED, strokeWidth: 2.6, point: { filled: true, size: 45, color: RED } },
-          encoding: {
-            x: { field: "year", type: "quantitative", title: null, axis: { format: "d", tickCount: 15, labelAngle: 0 }, scale: { domain: [2011, 2025] } },
-            y: { field: "rate", type: "quantitative", title: "Homicides per 100,000 people", scale: { domain: [0, 12] } },
-            tooltip: [{ field: "year", title: "Year" }, { field: "deaths", title: "Victims", format: "," }, { field: "rate", title: "Rate per 100,000" }] } },
+          encoding: { y: { field: "rate", type: "quantitative", title: "Homicides per 100,000 people", scale: { domain: [0, 12] } },
+                      tooltip: [{ field: "year", title: "Year" }, { field: "deaths", title: "Victims", format: "," }, { field: "rate", title: "Rate per 100,000" }] } },
         { transform: [{ filter: "datum.year >= 2024" }],
           mark: { type: "line", color: RED, strokeWidth: 2.2, strokeDash: [4, 3] },
-          encoding: { x: { field: "year", type: "quantitative" }, y: { field: "rate", type: "quantitative" } } },
+          encoding: { y: { field: "rate", type: "quantitative" } } },
         { transform: [{ filter: "datum.method == 'preliminary'" }],
-          mark: { type: "point", filled: false, size: 60, color: RED, strokeWidth: 2 },
-          encoding: { x: { field: "year", type: "quantitative" }, y: { field: "rate", type: "quantitative" },
-                      tooltip: [{ field: "year" }, { field: "rate", title: "Preliminary rate" }] } },
-        { transform: [{ filter: "datum.year == 2011 || datum.year == 2024 || datum.year == 2025" }, { calculate: "datum.year == 2025 ? datum.rate + ' (prelim.)' : datum.rate", as: "lab" }],
+          mark: { type: "point", filled: false, size: 70, color: RED, strokeWidth: 2 },
+          encoding: { y: { field: "rate", type: "quantitative" }, tooltip: [{ field: "year" }, { field: "rate", title: "Preliminary rate" }] } },
+        { transform: [{ filter: "datum.year == 2011 || datum.year == 2020 || datum.year == 2024" }],
           mark: { type: "text", dy: -13, fontSize: 12, fontWeight: 600, color: RED },
-          encoding: { x: { field: "year", type: "quantitative" }, y: { field: "rate", type: "quantitative" }, text: { field: "lab" } } }
+          encoding: { y: { field: "rate", type: "quantitative" }, text: { field: "rate" } } },
+        { transform: [{ filter: "datum.year == 2025" }, { calculate: "datum.rate + ' prelim.'", as: "lab" }],
+          mark: { type: "text", dy: -14, align: "right", fontSize: 12, fontWeight: 600, color: RED },
+          encoding: { y: { field: "rate", type: "quantitative" }, text: { field: "lab" } } }
       ]
     },
 
@@ -197,7 +198,7 @@
           encoding: {
             x: { field: "year", type: "quantitative", title: null, axis: { format: "d", tickCount: 11 } },
             y: { field: "index", type: "quantitative", title: "Index, 2015 = 100", scale: { zero: false } },
-            color: { field: "series", type: "nominal", title: null, legend: { orient: "top" },
+            color: { field: "series", type: "nominal", title: null, legend: { orient: "top", labelLimit: 420 },
                      scale: { domain: ["Homicide rate", "People who were victims of any crime (survey)"], range: [RED, TEAL] } },
             tooltip: [{ field: "series" }, { field: "year" }, { field: "value", title: "Value" }, { field: "index", title: "Index", format: ".0f" }] } }
       ]
