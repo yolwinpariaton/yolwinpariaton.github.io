@@ -1,0 +1,295 @@
+200 8.2 MB homicidios_2011_2018.pdf <- https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1731/libro.pdf
+200 6.5 MB homicidios_2019_2020.pdf <- https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1869/libro.pdf
+200 13.0 MB registros_jul_dic_2025.pdf <- https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-seguidad-registros-jul_dic_2025.pdf
+200 7.9 MB registros_i_sem_2025.pdf <- https://www.inei.gob.pe/media/MenuRecursivo/boletines/seguridad-i-semestre-2025.pdf
+200 1.3 MB registros_iv_trim_2024.pdf <- https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin_seguridad_ivt24.pdf
+200 8.3 MB victimizacion_2025.pdf <- https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2076/libro.pdf
+200 3.3 MB victimizacion_2024_cap01.pdf <- https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2013/cap01.pdf
+200 1.3 MB sidpol_ene_2026.pdf <- https://cdn.www.gob.pe/uploads/document/file/9435842/7729200-reporte-de-denuncias-registradas-en-el-sidpol-a-enero-del-2026.pdf
+muertes_violentas_2022_2024: 2 files
+   https://cdn.www.gob.pe/uploads/document/file/10223496/8310167-peru-muertes-violentas-asociadas-a-hechos-delictivos-dolosos-2022-2024%282%29.pdf?v=1785423055
+200 3.1 MB muertes_violentas_2022_2024_0.pdf <- https://cdn.www.gob.pe/uploads/document/file/10223496/8310167-peru-muertes-violentas-asociadas-a-hechos-delictivos-dolosos-2022-2024%282%29.pdf?v=1785423055
+   https://cdn.www.gob.pe/uploads/document/file/10223510/8310167-anexos-estadisticos.xlsx?v=1782834417
+200 1.0 MB muertes_violentas_2022_2024_1.xlsx <- https://cdn.www.gob.pe/uploads/document/file/10223510/8310167-anexos-estadisticos.xlsx?v=1782834417
+homicidios_2021: 2 files
+   https://cdn.www.gob.pe/uploads/document/file/5619449/4982026-homicidios-en-el-peru-contandolos-uno-a-uno-2021-cap-1-consideraciones-metodologicas%282%29.pdf?v=1706542151
+200 0.4 MB homicidios_2021_0.pdf <- https://cdn.www.gob.pe/uploads/document/file/5619449/4982026-homicidios-en-el-peru-contandolos-uno-a-uno-2021-cap-1-consideraciones-metodologicas%282%29.pdf?v=1706542151
+   https://cdn.www.gob.pe/uploads/document/file/5619449/preview_4982026-homicidios-en-el-peru-contandolos-uno-a-uno-2021-cap-1-consideraciones-metodologicas%282%29.jpg?v=1706542151
+200 0.0 MB homicidios_2021_1.jpg <- https://cdn.www.gob.pe/uploads/document/file/5619449/preview_4982026-homicidios-en-el-peru-contandolos-uno-a-uno-2021-cap-1-consideraciones-metodologicas%282%29.jpg?v=1706542151
+$ inei-microdatos download --help
+Usage: inei-microdatos download [OPTIONS]
+
+  Download microdata files.
+
+  Examples:
+    inei-microdatos download --survey endes --year-min 2024 --format CSV --dest ./data/
+    inei-microdatos download --survey enaho --period Anual --format STATA --dest ./data/
+    inei-microdatos download --survey endes --dest ./data/ --dry-run
+
+Options:
+  --catalog PATH             Path to catalog JSON file (defaults to bundled
+                             catalog).
+  --survey TEXT              Survey name or alias (e.g. "enaho", "endes",
+                             "cenagro"). Run `aliases` to see all.
+  --year-min INTEGER         Minimum year.
+  --year-max INTEGER         Maximum year.
+  --period TEXT              Filter to periods matching this substring.
+  --format [csv|stata|spss]  Download format (default: CSV).
+  --dest PATH                Destination directory.  [required]
+  --layout TEXT              Folder layout for downloaded files. Presets:
+                             "default" ({survey}/{year}/{period}/{code}.zip),
+                             "flat" ({survey}/{code}.zip), "by-year"
+                             ({survey}/{year}/{code}.zip), "by-format"
+                             ({format}/{survey}/{year}/{code}.zip). Or a
+                             custom template with {survey}, {year}, {period},
+                             {code}, {module_name}, {format}.
+  --workers INTEGER          Parallel download threads (default: 4).
+  --no-fallback              Don't fall back to another format when preferred
+                             isn't available.
+  --dry-run                  Show what would be downloaded without
+                             downloading.
+  --include-docs             Also download documentation.
+  --help                     Show this message and exit.
+
+
+$ inei-microdatos list --help
+Usage: inei-microdatos list [OPTIONS]
+
+  List surveys and their available data.
+
+  Examples:
+    inei-microdatos list
+    inei-microdatos list --survey enaho --year-min 2020
+    inei-microdatos list --survey cenagro
+
+Options:
+  --catalog PATH      Path to catalog JSON file (defaults to bundled catalog).
+  --survey TEXT       Survey name or alias (e.g. "enaho", "endes", "cenagro").
+                      Run `aliases` to see all.
+  --year-min INTEGER  Minimum year.
+  --year-max INTEGER  Maximum year.
+  --period TEXT       Filter to periods matching this substring.
+  --help              Show this message and exit.
+
+
+$ inei-microdatos search victima --survey enapres
+modules)
+
+  P602_4A              EN LOS ÚLTIMOS 12 MESES ¿CUANTAS VECES UD. FUE VIC
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2013 (1 years, 1 modules)
+
+  P602_4B              EN LOS ÚLTIMOS 12 MESES¿ CUANTAS VECES UD. FUE VIC
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2013 (1 years, 1 modules)
+
+  P602_5               EN LOS ÚLTIMOS 12 MESES DE    A     ¿ CUANTAS VECE
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2012 (3 years, 3 modules)
+
+  P602_5A              EN LOS ÚLTIMOS 12 MESES ¿CUANTAS VECES UD. FUE VIC
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2013 (1 years, 1 modules)
+
+  P602_5B              EN LOS ÚLTIMOS 12 MESES ¿CUANTAS VECES UD. FUE VIC
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2013 (1 years, 1 modules)
+
+  P602_6               EN LOS ÚLTIMOS 12 MESES DE    A     ¿ CUANTAS VECE
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2012 (3 years, 3 modules)
+
+  P602_6A              EN LOS ÚLTIMOS 12 MESES¿ CUANTAS VECES UD. FUE VIC
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2013 (1 years, 1 modules)
+
+  P602_6B              EN LOS ÚLTIMOS 12 MESES¿ CUANTAS VECES UD. FUE VIC
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2013 (1 years, 1 modules)
+
+  P602_7               EN LOS ÚLTIMOS 12 MESES DE    A     ¿ CUANTAS VECE
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P602_8               EN LOS ÚLTIMOS 12 MESES DE    A     ¿ CUANTAS VECE
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P602_9               EN LOS ÚLTIMOS 12 MESES DE    A     ¿ CUANTAS VECE
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_1               EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_10              EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_11              EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_11_O            EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2011-2013 (3 years, 3 modules)
+
+  P611_12              EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2011 (2 years, 2 modules)
+
+  P611_13              EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2011 (2 years, 2 modules)
+
+  P611_14              EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2011 (2 years, 2 modules)
+
+  P611_2               EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_3               EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_4               EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_5               EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_6               EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_7               EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_8               EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P611_9               EN LOS PRÓXIMOS 12 MESES DE     A       ¿ CREE UST
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2010-2013 (4 years, 4 modules)
+
+  P621A_1              UD¿HA DEJADO O EVITA......., POR TEMOR A SER VICTI
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2017-2023 (7 years, 7 modules)
+
+  P621A_2              UD¿HA DEJADO O EVITA......., POR TEMOR A SER VICTI
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2017-2023 (7 years, 7 modules)
+
+  P621A_3              UD¿HA DEJADO O EVITA......., POR TEMOR A SER VICTI
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2017-2023 (7 years, 7 modules)
+
+  P621A_4              UD¿HA DEJADO O EVITA......., POR TEMOR A SER VICTI
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2017-2023 (7 years, 7 modules)
+
+  P621A_5              UD¿HA DEJADO O EVITA......., POR TEMOR A SER VICTI
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2017-2023 (7 years, 7 modules)
+
+  P621A_6              UD¿HA DEJADO O EVITA......., POR TEMOR A SER VICTI
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2017-2023 (7 years, 7 modules)
+
+  P621A_7              UD¿HA DEJADO O EVITA......., POR TEMOR A SER VICTI
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2017-2023 (7 years, 7 modules)
+
+  P621A_7_O            UD¿HA DEJADO O EVITA , POR TEMOR A SER VICTIMA DE 
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2021-2023 (3 years, 3 modules)
+
+  P621A_O              UD¿HA DEJADO O EVITA......., POR TEMOR A SER VICTI
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2017-2020 (4 years, 4 modules)
+
+
+
+$ inei-microdatos search denuncia --survey enapres
+           ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_1_O             ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_2               ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_20              ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_20_O            ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_21              ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_21_O            ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_22              ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_22_O            ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_23              ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_23_O            ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_24              ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_24_O            ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_25              ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_25_O            ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_26              ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_26_O            ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_27              ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_27_O            ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_28              ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_28_O            ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_2_O             ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_3               ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_3_O             ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_4               ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_4_O             ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_5               ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_5_O             ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_6               ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_6_O             ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_7               ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_7_O             ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_8               ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_8_O             ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_9               ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+  P622_9_O             ¿CUÁL FUE EL PRINCIPAL MOTIVO POR EL QUE NO REALIZ
+                       ENCUESTA NACIONAL DE PROGRAMAS PRESUPUES | 2024 (1 years, 1 modules)
+
+
+
