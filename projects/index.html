@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Yolwin Pariaton</title>
+  <meta name="description" content="Data science and policy evaluation projects by Yolwin Pariaton.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Yolwin Pariaton</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="article-head prose">
+    <p class="eyebrow">Projects</p>
+    <h1>Full analyses, from raw data to recommendations</h1>
+    <p class="lead">Each project starts with a policy question, uses public data that anyone can download, and ends with what a decision-maker should do differently. The code for every step is on GitHub and runs automatically.</p>
+  </div>
+
+  <div class="grid-3" style="margin-top:1rem">
+    <article class="card">
+      <ul class="tags"><li>R</li><li>Causal inference</li><li>SQL</li></ul>
+      <p class="stat">−27%</p>
+      <h3><a href="/projects/wales-20mph.html">Did Wales' 20mph limit make roads safer?</a></h3>
+      <p>Difference-in-differences across 271 local authorities and ten years of police records. Casualties on the targeted roads fell by about a quarter relative to England, with no change on faster roads.</p>
+      <a class="more" href="/projects/wales-20mph.html">Read the evaluation →</a>
+    </article>
+    <article class="card" id="card-london">
+      <ul class="tags"><li>Python</li><li>LightGBM</li><li>SHAP</li></ul>
+      <p class="stat" data-fill="london-stat">25,707</p>
+      <h3><a href="/projects/london-cyclists.html">When does a London cycling collision turn serious?</a></h3>
+      <p data-fill="london-blurb">A gradient boosting model trained on five years of cyclist casualties and tested on a year it never saw.</p>
+      <a class="more" href="/projects/london-cyclists.html">Read the analysis →</a>
+    </article>
+    <article class="card" id="card-latam">
+      <ul class="tags"><li>Python</li><li>World Bank API</li><li>k-means</li></ul>
+      <p class="stat" data-fill="latam-stat">LATAM</p>
+      <h3><a href="/projects/latin-america-urbanisation.html" data-fill="latam-title">How Latin America urbanised</a></h3>
+      <p data-fill="latam-blurb">A typology of urban development across the region, built from World Bank indicators with k-means clustering.</p>
+      <a class="more" href="/projects/latin-america-urbanisation.html">Read the typology →</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Yolwin Pariaton</span>
+    <span><a href="mailto:yolwinpariaton@gmail.com">yolwinpariaton@gmail.com</a> · <a href="https://www.linkedin.com/in/yolwin-pariaton-zurita-548867112/">LinkedIn</a> · <a href="https://github.com/yolwinpariaton">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
