@@ -19,4 +19,5 @@ wales:post:low_road -0.284729    0.04142 -6.87419 6.2342e-12 ***
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 Log-Likelihood: -24,661.7   Adj. Pseudo R2: 0.799721
            BIC:  91,062.7     Squared Cor.: 0.986809
-wrote data/wales/did_results.json
+Error: unexpected ')' in ")"
+Execution halted
