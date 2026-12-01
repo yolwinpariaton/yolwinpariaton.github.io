@@ -55,7 +55,7 @@ h3 { font-size: 1.25rem; margin: 2rem 0 .6rem; }
 small, .small { font-size: .85rem; }
 
 /* Hero */
-.hero { padding: 4.5rem 0 3.5rem; }
+.hero { padding-top: 4.5rem; padding-bottom: 3.5rem; }
 .hero-grid { display: grid; grid-template-columns: 1fr 240px; gap: 3.5rem; align-items: center; }
 .hero-photo { width: 240px; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; filter: grayscale(15%); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
@@ -65,7 +65,7 @@ small, .small { font-size: .85rem; }
 .btn.primary:hover { background: #084f4b; }
 
 /* Sections and cards */
-section.block { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+section.block { padding-top: 2.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: flex; flex-direction: column; }

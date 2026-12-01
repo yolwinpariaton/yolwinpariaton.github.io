@@ -80,11 +80,11 @@ results <- list(
   tidy_did(m_coll, "Outcome: collisions instead of casualties"),
   tidy_did(m_ksi, "Outcome: fatal and serious collisions"),
   tidy_did(m_trend, "Longer baseline (2016 to 2019 added) with a Wales trend"),
-  tidy_did(m_ddd, "Triple difference: slow vs fast roads within each area", "wales:post:low_road"),
-  tidy_did(m_ddd_long, "Triple difference, longer baseline", "wales:post:low_road"),
-  tidy_did(m_placebo, "Placebo: roads above 30mph"),
+  tidy_did(m_placebo, "Faster roads, above 30mph (limit unchanged)"),
   tidy_did(m_all, "Net effect: all roads combined"),
+  tidy_did(m_ddd, "Triple difference (assumes faster roads unaffected)", "wales:post:low_road"),
   tidy_did(m_long, "Longer baseline, no trend (biased by earlier divergence)")
+)
 )
 
 # 5. Event study: one estimate per quarter, reference = 2023 Q2

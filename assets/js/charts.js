@@ -30,7 +30,7 @@
           encoding: { x: { field: "a", type: "temporal" }, x2: { field: "b" } } },
         { mark: { type: "rule", color: INK, strokeDash: [4, 3] },
           data: { values: [{ d: "2023-09-17" }] }, encoding: { x: { field: "d", type: "temporal" } } },
-        { mark: { type: "text", align: "left", dx: 5, dy: -130, fontSize: 11, color: INK },
+        { mark: { type: "text", align: "right", dx: -6, dy: -130, fontSize: 11, color: INK },
           data: { values: [{ d: "2023-09-17", t: "20mph default, 17 Sep 2023" }] },
           encoding: { x: { field: "d", type: "temporal" }, text: { field: "t" } } },
         { mark: { type: "line", strokeWidth: 2.2, point: { size: 18 } },
@@ -73,10 +73,10 @@
         { mark: { type: "rule", color: "#c9c5bc" }, encoding: { x: { datum: 0 } } },
         { mark: { type: "rule", strokeWidth: 2 },
           encoding: { x: { field: "ci_low", type: "quantitative", title: "Estimated change in casualties (%), 95% CI" }, x2: { field: "ci_high" },
-                      color: { condition: { test: "indexof(datum.model, 'Placebo') >= 0 || indexof(datum.model, 'biased') >= 0", value: GREY }, value: TEAL } } },
+                      color: { condition: { test: "indexof(datum.model, 'Faster roads') >= 0 || indexof(datum.model, 'biased') >= 0 || indexof(datum.model, 'assumes') >= 0", value: GREY }, value: TEAL } } },
         { mark: { type: "point", filled: true, size: 70 },
           encoding: { x: { field: "pct_effect", type: "quantitative" },
-                      color: { condition: { test: "indexof(datum.model, 'Placebo') >= 0 || indexof(datum.model, 'biased') >= 0", value: GREY }, value: TEAL },
+                      color: { condition: { test: "indexof(datum.model, 'Faster roads') >= 0 || indexof(datum.model, 'biased') >= 0 || indexof(datum.model, 'assumes') >= 0", value: GREY }, value: TEAL },
                       tooltip: [{ field: "model" }, { field: "pct_effect", title: "Effect (%)" }, { field: "ci_low" }, { field: "ci_high" }, { field: "p_value", title: "p-value" }] } }
       ]
     },
