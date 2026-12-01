@@ -19,11 +19,11 @@ panel[, post := as.integer(t >= 20234)]
 # quarters relative to 2023 Q4, the first full quarter under the new limit
 panel[, rel := q_index - ((2023 - 2016) * 4 + 4)]
 
-covid <- panel$year %in% c(2020, 2021)
-transition <- panel$t == 20233          # limit changed part way through this quarter
-
 low <- panel[band == "low"]
-main_sample <- low[!(year %in% c(2020, 2021)) & t != 20233 & london == 0]
+# Main sample: post-pandemic baseline (2022 Q1 to 2023 Q2) against 2023 Q4 to 2025 Q4.
+# Before 2020 Wales was falling faster than England, so older years would bias the comparison.
+main_sample <- low[year >= 2022 & t != 20233 & london == 0]
+long_sample <- low[!(year %in% c(2020, 2021)) & t != 20233 & london == 0]
 
 pct <- function(b) 100 * (exp(b) - 1)
 
@@ -45,38 +45,45 @@ m_main <- fepois(casualties ~ wales:post | la_code + q_index, data = main_sample
 print(summary(m_main))
 
 # 2. Robustness checks
-m_covid <- fepois(casualties ~ wales:post | la_code + q_index,
-                  data = low[t != 20233 & london == 0], cluster = ~la_code)
 m_london <- fepois(casualties ~ wales:post | la_code + q_index,
-                   data = low[!(year %in% c(2020, 2021)) & t != 20233], cluster = ~la_code)
+                   data = low[year >= 2022 & t != 20233], cluster = ~la_code)
 m_coll <- fepois(collisions ~ wales:post | la_code + q_index, data = main_sample, cluster = ~la_code)
 m_ksi <- fepois(ksi_collisions ~ wales:post | la_code + q_index, data = main_sample, cluster = ~la_code)
+long_sample[, wales_trend := wales * q_index]
+m_trend <- fepois(casualties ~ wales:post + wales_trend | la_code + q_index,
+                  data = long_sample, cluster = ~la_code)
+m_long <- fepois(casualties ~ wales:post | la_code + q_index, data = long_sample, cluster = ~la_code)
 
 # 3. Placebo: faster roads, where the limit did not change
-high_sample <- panel[band == "high" & !(year %in% c(2020, 2021)) & t != 20233 & london == 0]
+high_sample <- panel[band == "high" & year >= 2022 & t != 20233 & london == 0]
 m_placebo <- fepois(casualties ~ wales:post | la_code + q_index, data = high_sample, cluster = ~la_code)
 
 # 4. Triple difference: compare slow and fast roads within each area and quarter
-both <- panel[!(year %in% c(2020, 2021)) & t != 20233 & london == 0]
-both[, low_road := as.integer(band == "low")]
-m_ddd <- fepois(casualties ~ wales:post:low_road | la_code^q_index + la_code^band + q_index^band,
-                data = both, cluster = ~la_code)
+ddd <- function(d) {
+  d <- copy(d)
+  d[, low_road := as.integer(band == "low")]
+  fepois(casualties ~ wales:post:low_road | la_code^q_index + la_code^band + q_index^band,
+         data = d, cluster = ~la_code)
+}
+m_ddd <- ddd(panel[year >= 2022 & t != 20233 & london == 0])
+m_ddd_long <- ddd(panel[!(year %in% c(2020, 2021)) & t != 20233 & london == 0])
 print(summary(m_ddd))
 
 results <- list(
   tidy_did(m_main, "Main estimate: casualties, roads 30mph or less"),
-  tidy_did(m_covid, "Including 2020 and 2021"),
   tidy_did(m_london, "Including London boroughs as controls"),
   tidy_did(m_coll, "Outcome: collisions instead of casualties"),
   tidy_did(m_ksi, "Outcome: fatal and serious collisions"),
+  tidy_did(m_trend, "Longer baseline (2016 to 2019 added) with a Wales trend"),
+  tidy_did(m_ddd, "Triple difference: slow vs fast roads within each area", "wales:post:low_road"),
+  tidy_did(m_ddd_long, "Triple difference, longer baseline", "wales:post:low_road"),
   tidy_did(m_placebo, "Placebo: roads above 30mph"),
-  tidy_did(m_ddd, "Triple difference: slow vs fast roads within each area", "wales:post:low_road")
+  tidy_did(m_long, "Longer baseline, no trend (biased by earlier divergence)")
 )
 
 # 5. Event study: one estimate per quarter, reference = 2023 Q2
 es <- fepois(casualties ~ i(rel, wales, ref = -2) | la_code + q_index,
-             data = low[!(year %in% c(2020, 2021)) & t != 20233 & london == 0],
-             cluster = ~la_code)
+             data = long_sample, cluster = ~la_code)
 ct <- as.data.frame(coeftable(es))
 ct$rel <- as.integer(sub("rel::(-?[0-9]+):wales", "\\1", rownames(ct)))
 lookup <- unique(low[, .(rel, year, quarter)])
