@@ -10,6 +10,6 @@ year
 2023  4797  0.195747
 2024  4863  0.203784
 2025  5672  0.211566
-{'train_years': '2021 to 2024', 'test_year': 2025, 'n_train': 20035, 'n_test': 5672, 'best_iterations': 74, 'ksi_rate_test': np.float64(0.212), 'lightgbm': {'roc_auc': 0.651, 'avg_precision': 0.315}, 'logistic': {'roc_auc': 0.651, 'avg_precision': 0.317}, 'without_reporting_fields': {'roc_auc': 0.615, 'avg_precision': 0.294}, 'manoeuvre_unknown_share': {'ksi': np.float64(0.272), 'slight': np.float64(0.484)}, 'top20_ksi_rate': np.float64(0.342), 'top20_share_of_ksi': np.float64(0.323)}
+{'train_years': '2021 to 2024', 'test_year': 2025, 'n_train': 20035, 'n_test': 5672, 'best_iterations': 113, 'ksi_rate_test': np.float64(0.212), 'lightgbm': {'roc_auc': 0.651, 'avg_precision': 0.316}, 'logistic': {'roc_auc': 0.65, 'avg_precision': 0.317}, 'without_reporting_fields': {'roc_auc': 0.616, 'avg_precision': 0.295}, 'manoeuvre_unknown_share': {'ksi': np.float64(0.272), 'slight': np.float64(0.484)}, 'top20_ksi_rate': np.float64(0.338), 'top20_share_of_ksi': np.float64(0.319)}
 wrote data/london/model.json (10.3 kB)
 wrote data/london/ksi_points.json (281.9 kB)
