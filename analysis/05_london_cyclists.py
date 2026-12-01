@@ -126,12 +126,13 @@ def main():
     print(df.groupby("year").ksi.agg(["size", "mean"]))
 
     labels = labeller()
+    source_field = {"cyclist_manoeuvre": "vehicle_manoeuvre", "cyclist_impact": "first_point_of_impact"}
     for c in CAT:
         if c == "other_party":
             continue
-        m = labels.get(c, {})
+        m = labels.get(source_field.get(c, c), {})
         df[c] = df[c].astype(str).map(lambda v: m.get(v, v))
-        df.loc[df[c].str.contains("missing|unknown|^-1$|Data missing", case=False, regex=True), c] = "Unknown"
+        df.loc[df[c].str.contains("missing|unknown|^-1$|^99$|Data missing", case=False, regex=True), c] = "Unknown"
         df[c] = df[c].astype("category")
     df["other_party"] = df.other_party.astype("category")
 
@@ -173,6 +174,19 @@ def main():
         "logistic": {"roc_auc": round(roc_auc_score(test.ksi, p_log), 3),
                      "avg_precision": round(average_precision_score(test.ksi, p_log), 3)},
     }
+    # Sensitivity: drop the fields that mostly record how well the collision was documented
+    reporting = ["cyclist_manoeuvre", "cyclist_impact"]
+    X_red = [c for c in X_cols if c not in reporting]
+    red = lgb.LGBMClassifier(**params).fit(train[X_red], train.ksi)
+    p_red = red.predict_proba(test[X_red])[:, 1]
+    metrics["without_reporting_fields"] = {
+        "roc_auc": round(roc_auc_score(test.ksi, p_red), 3),
+        "avg_precision": round(average_precision_score(test.ksi, p_red), 3)}
+    # Share of casualties where the cyclist's manoeuvre was not recorded, by severity
+    unk = df.cyclist_manoeuvre.astype(str).eq("Unknown")
+    metrics["manoeuvre_unknown_share"] = {
+        "ksi": round(unk[df.ksi == 1].mean(), 3), "slight": round(unk[df.ksi == 0].mean(), 3)}
+
     # How concentrated is risk? KSI share among the 20% highest-scored casualties
     top = test.assign(p=p_gbm).sort_values("p", ascending=False)
     k = int(0.2 * len(top))

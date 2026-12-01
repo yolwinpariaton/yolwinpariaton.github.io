@@ -23,6 +23,7 @@ INDICATORS = {
     "NY.GDP.PCAP.PP.KD": "gdp_pc_ppp",         # GDP per capita, PPP, constant international $
     "EN.POP.SLUM.UR.ZS": "slum_pct",           # population in slums, % of urban population
     "SI.POV.GINI": "gini",                     # Gini index
+    "SP.POP.TOTL": "population",
 }
 FEATURES = ["urban_pct", "urban_growth", "log_gdp_pc", "slum_pct", "gini"]
 
@@ -41,6 +42,29 @@ def get(url, **params):
     r.raise_for_status()
     meta, rows = r.json()
     return rows or []
+
+
+def level(z, words):
+    return words[0] if z < -0.5 else words[2] if z > 0.5 else words[1]
+
+
+def name_clusters(data):
+    """Plain-language names from how each group compares with the regional average."""
+    cols = {"urban_pct": ("Less urban", "Urban", "Highly urban"),
+            "gdp_pc_ppp": ("lower income", "middle income", "higher income"),
+            "slum_pct": ("little informal housing", "some informal housing", "widespread informal housing")}
+    z = (data.groupby("cluster")[list(cols)].mean() - data[list(cols)].mean()) / data[list(cols)].std()
+    names = {}
+    for c, row in z.iterrows():
+        parts = [level(row[k], w) for k, w in cols.items()]
+        names[c] = f"{parts[0]}, {parts[1]}, {parts[2]}"
+    seen = {}
+    for c in sorted(names):  # make repeated names unique
+        n = names[c]
+        seen[n] = seen.get(n, 0) + 1
+        if list(names.values()).count(n) > 1:
+            names[c] = f"{n} ({'AB'[seen[n] - 1] if seen[n] <= 2 else seen[n]})"
+    return names
 
 
 def main():
@@ -78,6 +102,9 @@ def main():
     wide["urban_growth"] = recent[recent.indicator == "urban_growth"].groupby("iso3").value.mean()
     wide["log_gdp_pc"] = np.log(wide["gdp_pc_ppp"])
 
+    # Countries with at least 1 million people: small island states and territories use
+    # very different urban definitions and would dominate the clusters.
+    wide = wide[(wide["population"] >= 1_000_000) & wide.index.isin(ISO_NUM)]
     # Keep countries with at most one missing feature; fill the gap with the median
     missing = wide[FEATURES].isna().sum(axis=1)
     data = wide[missing <= 1].copy()
@@ -109,13 +136,15 @@ def main():
     data["data_years"] = [", ".join(f"{f}: {int(years.loc[i, f])}" for f in ["slum_pct", "gini"]
                                     if f in years and pd.notna(years.loc[i, f])) for i in data.index]
 
+    data["cluster_name"] = data.cluster.map(name_clusters(data))
     profiles = data.groupby("cluster")[["urban_pct", "urban_growth", "gdp_pc_ppp", "slum_pct", "gini"]].mean().round(1)
     profiles["countries"] = data.groupby("cluster").country.apply(lambda s: ", ".join(sorted(s)))
     profiles["n"] = data.groupby("cluster").size()
+    profiles["name"] = profiles.index.map(name_clusters(data))
     print(profiles.to_string())
 
     loadings = pd.DataFrame(pca.components_.T, index=FEATURES, columns=["pc1", "pc2"]).round(3)
-    out_cols = ["country", "iso_num", "cluster", "pc1", "pc2", "urban_pct", "urban_growth",
+    out_cols = ["country", "iso_num", "cluster", "cluster_name", "pc1", "pc2", "urban_pct", "urban_growth",
                 "gdp_pc_ppp", "slum_pct", "gini", "imputed", "data_years"]
     write_json({
         "countries": records(data.reset_index()[["iso3"] + out_cols].round(2)),
