@@ -1,0 +1,6 @@
+desktop [warning] WARN Dropping "fit-y" because spec has discrete height.
+desktop [warning] WARN Dropping "fit-y" because spec has discrete height.
+desktop charts pe-national:ok pe-dept-map:ok pe-dept-change:ok pe-provinces:ok pe-district-bubbles:ok pe-concentration:ok pe-lima-homicides:ok pe-profile:ok pe-age:ok pe-two-trends:ok pe-vict-map:ok pe-reasons:ok pe-extortion-trend:ok pe-extortion-map:ok pe-lima-extortion:ok
+mobile [warning] WARN Dropping "fit-y" because spec has discrete height.
+mobile [warning] WARN Dropping "fit-y" because spec has discrete height.
+mobile charts pe-national:ok pe-dept-map:ok pe-dept-change:ok pe-provinces:ok pe-district-bubbles:ok pe-concentration:ok pe-lima-homicides:ok pe-profile:ok pe-age:ok pe-two-trends:ok pe-vict-map:ok pe-reasons:ok pe-extortion-trend:ok pe-extortion-map:ok pe-lima-extortion:ok
