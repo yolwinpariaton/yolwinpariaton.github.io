@@ -102,7 +102,7 @@
       mark: { type: "bar", color: TEAL, cornerRadiusEnd: 2 },
       encoding: {
         y: { field: "label", type: "nominal", sort: "-x", title: null, axis: { labelLimit: 260 } },
-        x: { field: "mean_abs_shap", type: "quantitative", title: "Mean absolute SHAP value (log-odds)" },
+        x: { field: "mean_abs_shap", type: "quantitative", title: "Mean absolute SHAP value (log-odds)", axis: { tickCount: 5, format: ".1f" } },
         tooltip: [{ field: "label", title: "Feature" }, { field: "mean_abs_shap", title: "Mean |SHAP|" }]
       }
     },
@@ -110,7 +110,7 @@
       data: { url: D("london/model.json"), format: { property: "effects" } },
       transform: [{ calculate: "datum.mean_shap > 0 ? 'Raises risk' : 'Lowers risk'", as: "dir" }],
       facet: { row: { field: "feature", type: "nominal", title: null, sort: null,
-                      header: { labelAngle: 0, labelAlign: "left", labelAnchor: "start", labelFontWeight: 600, labelFontSize: 13, labelPadding: 6 } } },
+                      header: { labelOrient: "top", labelAngle: 0, labelAlign: "left", labelAnchor: "start", labelFontWeight: 600, labelFontSize: 13, labelPadding: 8 } } },
       spec: {
         width: 560, height: { step: 20 },
         layer: [
@@ -249,7 +249,7 @@
         { mark: { type: "text", align: "left", x: 4, dy: -6, fontSize: 11, color: "#5d6166", text: "2% target" }, encoding: { y: { datum: 2 } } },
         { mark: { type: "line", strokeWidth: 2.2 },
           encoding: {
-            x: { field: "date", type: "temporal", title: null },
+            x: { field: "date", type: "temporal", title: null, axis: { format: "%Y", tickCount: "year" } },
             y: { field: "value", type: "quantitative", title: "Annual change, %" },
             color: { field: "series", type: "nominal", title: null, scale: { domain: ["Food inflation", "CPI inflation", "Regular pay growth"], range: [WARM, INK, TEAL] } },
             tooltip: [{ field: "series" }, { field: "date", type: "temporal", format: "%b %Y" }, { field: "value", title: "%" }] } }
@@ -261,7 +261,7 @@
       width: W, height: 220,
       mark: { type: "bar" },
       encoding: {
-        x: { field: "date", type: "temporal", title: null },
+        x: { field: "date", type: "temporal", title: null, axis: { format: "%Y", tickCount: "year" } },
         y: { field: "value", type: "quantitative", title: "Real pay growth, %" },
         color: { field: "sign", type: "nominal", scale: { domain: ["Rising", "Falling"], range: [TEAL, WARM] }, title: null },
         tooltip: [{ field: "date", type: "temporal", format: "%b %Y" }, { field: "value", title: "Real pay growth (%)" }]
@@ -288,12 +288,12 @@
         { mark: { type: "rule", color: "#9aa0a6", strokeDash: [3, 3] }, encoding: { y: { datum: 2 } } },
         { mark: { type: "line", strokeWidth: 2.4 },
           encoding: {
-            x: { field: "d", type: "temporal", title: null },
+            x: { field: "d", type: "temporal", title: null, axis: { format: "%Y", tickCount: "year" } },
             y: { field: "value", type: "quantitative", title: "Annual inflation, %" },
             color: { field: "series", type: "nominal", title: null, scale: { domain: ["Goods", "Services", "CPI"], range: [WARM, TEAL, INK] }, legend: null },
             strokeWidth: { condition: { test: "datum.series == 'CPI'", value: 1.4 }, value: 2.4 },
             tooltip: [{ field: "series" }, { field: "d", type: "temporal", format: "%b %Y" }, { field: "value", title: "%" }] } },
-        { transform: [{ filter: "datum.Date == 'Oct 2022' || datum.Date == 'Nov 2025'" }],
+        { transform: [{ filter: "(datum.Date == 'Oct 2022' && datum.series != 'Services') || datum.Date == 'Nov 2025'" }],
           mark: { type: "text", align: "left", dx: 6, fontSize: 11.5, fontWeight: 600 },
           encoding: { x: { field: "d", type: "temporal" }, y: { field: "value", type: "quantitative" },
                       text: { field: "label" }, color: { field: "series", type: "nominal", legend: null } } }

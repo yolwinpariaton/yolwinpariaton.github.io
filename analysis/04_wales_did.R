@@ -58,6 +58,11 @@ m_long <- fepois(casualties ~ wales:post | la_code + q_index, data = long_sample
 high_sample <- panel[band == "high" & year >= 2022 & t != 20233 & london == 0]
 m_placebo <- fepois(casualties ~ wales:post | la_code + q_index, data = high_sample, cluster = ~la_code)
 
+# 3b. Net effect: all roads combined (slow-road gains minus any displacement to faster roads)
+all_sample <- panel[year >= 2022 & t != 20233 & london == 0,
+                    .(casualties = sum(casualties)), by = .(la_code, q_index, wales, post)]
+m_all <- fepois(casualties ~ wales:post | la_code + q_index, data = all_sample, cluster = ~la_code)
+
 # 4. Triple difference: compare slow and fast roads within each area and quarter
 ddd <- function(d) {
   d <- copy(d)
@@ -78,6 +83,7 @@ results <- list(
   tidy_did(m_ddd, "Triple difference: slow vs fast roads within each area", "wales:post:low_road"),
   tidy_did(m_ddd_long, "Triple difference, longer baseline", "wales:post:low_road"),
   tidy_did(m_placebo, "Placebo: roads above 30mph"),
+  tidy_did(m_all, "Net effect: all roads combined"),
   tidy_did(m_long, "Longer baseline, no trend (biased by earlier divergence)")
 )
 
@@ -100,8 +106,17 @@ event <- rbind(event, data.frame(rel = -2, period = "2023 Q2", date = "2023-05-1
                                  pct = 0, ci_low = 0, ci_high = 0))
 event <- event[order(event$rel), ]
 
+post_low <- main_sample[wales == 1 & post == 1, sum(casualties)] / 2.25   # 9 quarters = 2.25 years
+post_all <- all_sample[wales == 1 & post == 1, sum(casualties)] / 2.25
+avoided <- function(m, base) {
+  b <- coef(m)[["wales:post"]]; se <- sqrt(vcov(m)[["wales:post", "wales:post"]])
+  f <- function(x) round(base * (1 / exp(x) - 1))
+  list(central = f(b), low = f(b + 1.96 * se), high = f(b - 1.96 * se))
+}
 out <- list(
   results = results,
+  avoided_per_year_slow_roads = avoided(m_main, post_low),
+  avoided_per_year_all_roads = avoided(m_all, post_all),
   event_study = event,
   n_wales = uniqueN(main_sample[wales == 1]$la_code),
   n_england = uniqueN(main_sample[wales == 0]$la_code),
