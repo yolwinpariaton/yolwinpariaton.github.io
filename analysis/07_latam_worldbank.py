@@ -44,26 +44,21 @@ def get(url, **params):
     return rows or []
 
 
-def level(z, words):
-    return words[0] if z < -0.5 else words[2] if z > 0.5 else words[1]
-
-
 def name_clusters(data):
-    """Plain-language names from how each group compares with the regional average."""
-    cols = {"urban_pct": ("Less urban", "Urban", "Highly urban"),
-            "gdp_pc_ppp": ("lower income", "middle income", "higher income"),
-            "slum_pct": ("little informal housing", "some informal housing", "widespread informal housing")}
-    z = (data.groupby("cluster")[list(cols)].mean() - data[list(cols)].mean()) / data[list(cols)].std()
+    """Plain-language names from how each group compares with the regional average (z-scores)."""
+    cols = ["urban_pct", "gdp_pc_ppp", "slum_pct", "gini"]
+    z = (data.groupby("cluster")[cols].mean() - data[cols].mean()) / data[cols].std()
     names = {}
-    for c, row in z.iterrows():
-        parts = [level(row[k], w) for k, w in cols.items()]
-        names[c] = f"{parts[0]}, {parts[1]}, {parts[2]}"
-    seen = {}
-    for c in sorted(names):  # make repeated names unique
-        n = names[c]
-        seen[n] = seen.get(n, 0) + 1
-        if list(names.values()).count(n) > 1:
-            names[c] = f"{n} ({'AB'[seen[n] - 1] if seen[n] <= 2 else seen[n]})"
+    for c, r in z.iterrows():
+        parts = ["Highly urban" if r.urban_pct > 0.5 else "Less urban" if r.urban_pct < -0.5 else "Urban",
+                 "higher income" if r.gdp_pc_ppp > 0.5 else "lower income" if r.gdp_pc_ppp < -0.5 else "middle income"]
+        if r.slum_pct > 0.5:
+            parts.append("widespread informal housing")
+        elif r.slum_pct < -0.5:
+            parts.append("little informal housing")
+        if r.gini > 0.8:
+            parts.append("highly unequal")
+        names[c] = ", ".join(parts)
     return names
 
 
