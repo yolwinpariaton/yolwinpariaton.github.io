@@ -1,0 +1,101 @@
+YOLWIN PARIATON
+Economist and Data Scientist
+
+London, UK | yolwinpariaton@gmail.com | linkedin.com/in/yolwin-pariaton-zurita-548867112
+yolwinpariaton.github.io | github.com/yolwinpariaton | Full right to work in the UK
+
+
+SUMMARY
+
+Economist and data scientist with 6+ years in public policy, combining econometrics, machine learning and mixed-methods research. Led national strategies and a national survey of 63,412 students at Peru's Ministry of Education, and now builds predictive models and AI workflows at LSE. Experienced in presenting evidence to ministers, parliament and international partners.
+
+
+PROFESSIONAL EXPERIENCE
+
+Research Assistant - LSE School of Public Policy, London (Dec 2025 - Present)
+- Build and evaluate machine learning models (MLP, LightGBM, CatBoost, XGBoost) in Python on 200,000+ multi-source records to predict serious and fatal cyclist crashes, giving Transport for London evidence for infrastructure investment decisions.
+- Apply prompt engineering to a GPT-based vision-language model; found a systematic bias in its outputs, traced the root cause and built validation checks so errors did not reach final results, then documented the fix for the team.
+- Produce SHAP explainability outputs so non-technical users can see what drives each prediction, and use ArcGIS and QGIS for spatial analysis and mapping.
+- Work in a multidisciplinary team with Imperial College London and UCD, coordinating co-authors in four countries and keeping all code on GitHub so results can be reproduced.
+- Organised and spoke at the LSE Transport Workshop, "Data Science & AI for London's Transport and Mobility" (April 2026), coordinating academic and policy participants, communications and logistics.
+
+Capstone Consultant - United Nations, London (Sep 2025 - Jun 2026)
+- Negotiated the Terms of Reference directly with the United Nations' Latin America regional team, turning a broad brief into a project the data could support and setting the basis for a method built from first principles.
+- Estimated the opportunity cost of vacant urban land in Chile, Mexico and Colombia using housing and urban development data from several national sources and parametric and non-parametric clustering (including k-means).
+- Challenged an initial assumption in the data, found a more locally specific pattern and adapted recommendations to each country.
+- Remained the direct contact for government stakeholders in all three countries, delivering a technical report, an executive summary and tailored presentations.
+
+Fiscal Management Specialist - Ministry of Economy and Finance, Lima (Apr 2024 - Aug 2024)
+- Managed a team of 5+ staff analysing fiscal and administrative data from 48 public institutions under tight deadlines, tracing every discrepancy to its root cause before figures were reported.
+- Led the design of new pay scales for lecturers across 48 public universities, and developed fiscal frameworks and an evidence-based budget allocation methodology.
+- Produced reports, visualisations and briefings in advanced Excel and PowerPoint for senior officials and parliamentary audiences.
+
+Consultant for Policy Design and Monitoring - Ministry of Education, Lima (Sep 2021 - Dec 2023)
+- Led the technical design of the National Strategy for Free Admission to Public Universities and the strategy to expand university provision, using econometric modelling of supply and demand in Stata, with access policies reaching 400,000+ students.
+- Led the National Survey of University Students 2019 (ENEESU), a nationally representative mixed-methods study of 63,412 students in 18 universities, from survey and sampling design to semi-structured interviews, thematic coding and the report published in 2021.
+- Presented findings to ministers and parliamentary committees, meeting each audience beforehand and sharing uncomfortable results on underserved students in full.
+- Designed M&E frameworks and KPI systems with the World Bank, coordinated the Ministry's access to higher education workstream, and used theories of change daily in policy design.
+- Designed the Ministry's response strategy to bills in Congress proposing new public universities, and prepared the budgeting methodology and performance indicators for 48 public universities.
+
+Specialist for Policy Design and Monitoring - Ministry of Education, Lima (Jul 2020 - Mar 2021)
+- Designed the digital connectivity strategy for 300,000+ public university students and staff during COVID-19 (Legislative Decree 1465), using indicator-based diagnostics in Stata to identify at-risk student groups.
+- Designed the 2021 plan to expand provision in public universities, and coordinated inter-institutional teams on continuity for students of universities denied a licence.
+
+Specialist in Information Management - Ministry of Education, Lima (Jul 2019 - Jul 2020)
+- Designed and still maintain a Power BI dashboard tracking performance indicators across Peru's university system, still in public use, which replaced one-off report requests.
+- Led the studies and information team (5+ staff), managed student and institutional data systems and fixed data quality problems at source.
+- Designed the Beca Traslado 2020 scholarship, so the Ministry could fund students from universities denied a licence to move to licensed ones.
+- Monitored budget execution of US$500M+ and wrote quarterly analytical reports for decision-makers.
+
+Economic Analyst - Ministry of Education, Lima (Mar 2018 - Jul 2019)
+- Developed the 2019 budget allocation methodology for public universities, linked to performance agreements.
+- Built indicators in Stata to monitor a national results-based budget programme (Programa Presupuestal 0066).
+
+Research Assistant - Universidad Nacional de Piura, Piura (May 2017 - Dec 2017)
+- Built statistical indicators and ran an econometric impact evaluation of an agricultural intervention on the income of farming households.
+
+Public Investment Project Formulator - District Municipality of Frias, Peru (Jan 2015 - Apr 2016)
+- Formulated 15+ public investment projects in health and education worth over US$2M under Peru's National Public Investment System, using cost-benefit analysis and socioeconomic indicators.
+
+Volunteer - United Nations, Lima (2020 - 2021)
+- Helped Venezuelan mothers and other people in vulnerable situations access information about public services.
+
+
+EDUCATION
+
+London School of Economics and Political Science (LSE) - MPA, Data Science for Public Policy (2026)
+- Modules include Machine Learning, AI Tools, AI Ethics and Governance, Causal Inference and Impact Evaluation.
+- LSE Peruvian Scholarship for Public Service (full tuition).
+
+Pontificia Universidad Católica del Perú - Specialisation Programme in Public Policy (2021)
+
+Universidad Nacional de Piura - B.A. in Economics, Cum Laude, top 5% (2015)
+
+
+SKILLS
+
+Programming and data: Python (pandas, NumPy, scikit-learn, geopandas), R, Stata, SQL, SPSS, Git/GitHub, LaTeX, APIs.
+Machine learning and AI: gradient boosting, neural networks, SHAP, clustering, text analysis, LLMs, prompt engineering.
+Economics and evaluation: econometrics, causal inference, impact evaluation, cost-benefit analysis, theories of change, M&E frameworks, KPI systems, HM Treasury Green Book and Magenta Book (studied in MPA).
+Research: survey and sampling design, semi-structured interviews, thematic coding, literature reviews.
+Visualisation and tools: Power BI, Tableau, ArcGIS, QGIS, Vega-Lite, advanced Excel (pivot tables), PowerPoint, Word.
+Languages: English (fluent, C1), Spanish (native), Portuguese (beginner).
+
+
+PUBLICATIONS AND PROJECTS
+
+- Can a Vision-Language Model Approximate Human Perceptions of Cycling Safety? Evidence from Pairwise London Streetscape Judgements. L. Rita, Y. Pariaton, C. Bostan, T. Tamagusko, J. Treadwell, A. Ferreira. Under review, Accident Analysis and Prevention.
+- Predicting Serious and Fatal Cyclist Crash Severity Using Pre-Crash Multimodal Data in Greater London. L. Rita, Y. Pariaton, C. Bostan, T. Tamagusko, J. Treadwell, A. Ferreira. Accepted as a poster, 2026 IEEE International Smart Cities Conference (ISC2).
+- Cyclist Crash Severity in Greater London: Multimodal Context, Temporal Validation and Feature Availability. With co-authors from Imperial College London, CycleAI, UCD, the Military Institute of Engineering (Brazil) and the University of Coimbra. In preparation.
+- National Survey of University Students 2019 (ENEESU): Main Results. Ministry of Education of Peru, 2021.
+- Measuring the Efficiency of Public Spending by Local Governments in Northern Peru. B.A. thesis, Universidad Nacional de Piura, 2015.
+- UK Cost of Living Crisis. Automated Python pipeline using ONS, Ofgem and DESNZ data to test whether pay kept up with prices from 2021 to 2024, published as 8 interactive charts and maps.
+
+
+TRAINING AND RECOGNITION
+
+- Professional Skills Accelerator, LSE School of Public Policy (2026).
+- Machine Learning and Data Visualisation in Python, Kaggle Learn (2025).
+- Strategic Planning Management; Planning and Budgeting in Public Management, Desarrollo Global (2024).
+- Design Thinking for Public Policy, IMPACTA (2020).
+- Led LSE Peruvian Society initiatives to expand scholarship access for Peruvian students.
