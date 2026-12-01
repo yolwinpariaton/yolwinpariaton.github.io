@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | Yolwin Pariaton</title>
+  <meta name="description" content="Shorter pieces by Yolwin Pariaton: SQL analysis, ONS data via API, chart redesign and an automated data pipeline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <script src="/assets/js/charts.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Yolwin Pariaton</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/projects/">Projects</a>
+      <a href="/portfolio/" aria-current="page">Portfolio</a>
+      <a href="/cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="article-head prose">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Shorter pieces</h1>
+    <p class="lead">Smaller analyses that each show one skill: querying data in SQL, pulling official statistics from an API, redesigning a chart, and automating the whole process so it stays up to date.</p>
+    <p class="small muted">Jump to: <a href="#sql">SQL</a> · <a href="#prices-pay">Prices and pay</a> · <a href="#redesign">Chart redesign</a> · <a href="#pipeline">Automated pipeline</a></p>
+  </div>
+
+  <!-- SQL -->
+  <section class="block" id="sql">
+    <div class="prose">
+      <p class="eyebrow">SQL · DuckDB</p>
+      <h2 style="margin-top:0">When are cyclists hurt on British roads?</h2>
+      <p>Two queries against 650,000 casualty records from the last five years of police collision data, run in DuckDB. The first counts cyclist casualties by hour and day. The pattern is a commuting pattern: two sharp peaks on weekdays, at 8am and between 4pm and 6pm, and a flatter spread around midday at weekends.</p>
+    </div>
+    <figure>
+      <p class="fig-title">Cyclist casualties by day and hour, Great Britain, 2021 to 2025</p>
+      <div class="chart" data-chart="sql-heatmap" role="img" aria-label="Heatmap of cyclist casualties by weekday and hour, with dark cells at weekday rush hours."></div>
+      <figcaption>Source: DfT road safety open data. Query: <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/analysis/sql/cyclist_week_hour.sql">cyclist_week_hour.sql</a>.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>The second query uses a window function to track year-on-year change in people killed or seriously injured (KSI), by type of road user. One catch: police forces have been switching to an injury-based recording system that classifies more injuries as serious. Raw KSI counts therefore rise for reasons unrelated to safety. The query uses DfT's adjusted severity, which corrects for this.</p>
+    </div>
+    <figure>
+      <p class="fig-title">Killed or seriously injured, by road user, Great Britain (unadjusted counts)</p>
+      <div class="chart" data-chart="sql-roaduser" role="img" aria-label="Line chart of KSI casualties by road user from 2021 to 2025."></div>
+      <figcaption>Hover for adjusted figures and year-on-year change. Query: <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/analysis/sql/ksi_by_road_user.sql">ksi_by_road_user.sql</a>.</figcaption>
+    </figure>
+    <details class="prose">
+      <summary>Show the query</summary>
+      <pre class="code">WITH grouped AS (
+    SELECT CAST(collision_year AS INTEGER) AS year,
+           CASE WHEN casualty_type = '0' THEN 'Pedestrian'
+                WHEN casualty_type = '1' THEN 'Cyclist'
+                WHEN casualty_type IN ('2','3','4','5','23','97') THEN 'Motorcyclist'
+                WHEN casualty_type IN ('8','9') THEN 'Car or taxi occupant'
+                ELSE 'Other' END AS road_user,
+           casualty_severity,
+           CASE WHEN casualty_severity = '1' THEN 1.0
+                ELSE COALESCE(TRY_CAST(casualty_adjusted_severity_serious AS DOUBLE),
+                              CASE WHEN casualty_severity = '2' THEN 1.0 ELSE 0.0 END)
+           END AS ksi_weight
+    FROM casualties_5y
+),
+yearly AS (
+    SELECT year, road_user,
+           COUNT(*) FILTER (WHERE casualty_severity IN ('1', '2')) AS ksi,
+           ROUND(SUM(ksi_weight)) AS adjusted_ksi,
+           COUNT(*) FILTER (WHERE casualty_severity = '1') AS killed
+    FROM grouped GROUP BY ALL
+)
+SELECT year, road_user, ksi, adjusted_ksi, killed,
+       ROUND(100.0 * (adjusted_ksi - LAG(adjusted_ksi) OVER w)
+             / LAG(adjusted_ksi) OVER w, 1) AS adjusted_change_pct
+FROM yearly
+WINDOW w AS (PARTITION BY road_user ORDER BY year)
+ORDER BY road_user, year;</pre>
+    </details>
+  </section>
+
+  <!-- ONS -->
+  <section class="block" id="prices-pay">
+    <div class="prose">
+      <p class="eyebrow">Python · ONS API</p>
+      <h2 style="margin-top:0">Did pay keep up with prices?</h2>
+      <p>Four monthly series pulled straight from the Office for National Statistics: CPI inflation, food inflation, CPIH and growth in regular pay. The pipeline refreshes them every month.</p>
+      <p>Inflation peaked at 11.1% in October 2022. Food prices peaked later, at 19.1% in March 2023, and hit lower-income households hardest because food takes a bigger share of their budgets. Pay growth caught up only in mid-2023.</p>
+    </div>
+    <figure>
+      <p class="fig-title">Inflation and pay growth, UK, annual change</p>
+      <div class="chart" data-chart="ons-prices-pay" role="img" aria-label="Line chart: food inflation peaks near 19 percent in 2023, CPI near 11 percent in 2022, pay growth peaks near 8 percent in 2023."></div>
+      <figcaption>Source: ONS series D7G7 (CPI), D7G8 (food and non-alcoholic beverages) and KAI9 (average weekly earnings, regular pay, three-month average).</figcaption>
+    </figure>
+    <figure>
+      <p class="fig-title">Real regular pay growth</p>
+      <p class="fig-sub">Regular pay growth minus CPIH inflation (three-month averages).</p>
+      <div class="chart" data-chart="ons-real-pay" role="img" aria-label="Bar chart of real pay growth, negative from December 2021 to May 2023."></div>
+      <figcaption>Real pay fell for 18 months in a row, from December 2021 to May 2023, with the deepest fall (−3.1%) in June 2022. This is my own approximation; ONS publishes an official real pay series that uses the same deflator.</figcaption>
+    </figure>
+  </section>
+
+  <!-- FT redesign -->
+  <section class="block" id="redesign">
+    <div class="prose">
+      <p class="eyebrow">Data visualisation · Vega-Lite</p>
+      <h2 style="margin-top:0">Redesigning a published inflation chart</h2>
+      <p>The Financial Times often shows UK inflation split into goods and services. Plotting all four series at once with default styling, as on the left below, makes the main story hard to see. My version keeps the three lines that matter, marks the Bank of England's 2% target, labels the lines directly instead of using a legend, and highlights the October 2022 peak.</p>
+    </div>
+    <div class="grid-2">
+      <figure style="margin-top:0">
+        <p class="fig-title">Before: all series, default styling</p>
+        <div class="chart" data-chart="ft-original" role="img" aria-label="Default line chart with four series and a legend."></div>
+      </figure>
+      <figure style="margin-top:0">
+        <p class="fig-title">After: goods and services inflation, 2019 onwards</p>
+        <div class="chart" data-chart="ft-redesign" role="img" aria-label="Redesigned chart: goods inflation peaks at 14.8 percent in October 2022, services inflation is slower to fall."></div>
+      </figure>
+    </div>
+    <div class="prose">
+      <p>The redesign makes one point clear: goods inflation drove the spike and fell fast, while services inflation, which mostly reflects wages, was slower to come down. That matters for interest rate decisions.</p>
+      <p class="small muted">Source: ONS consumer price inflation, CPI annual rates for all items, goods and services. Chart concept from the Financial Times.</p>
+    </div>
+  </section>
+
+  <!-- Pipeline -->
+  <section class="block" id="pipeline">
+    <div class="prose">
+      <p class="eyebrow">Automation · GitHub Actions</p>
+      <h2 style="margin-top:0">One pipeline behind every chart on this site</h2>
+      <p>Nothing on this site is pasted in by hand. A <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/.github/workflows/pipeline.yml">GitHub Actions workflow</a> downloads the raw data, runs the analysis and commits the small result files the charts read. It runs every month and whenever the code changes, so the figures stay current and anyone can check how they were made.</p>
+    </div>
+    <table class="data prose">
+      <thead><tr><th>Step</th><th>What it does</th><th>Tools</th></tr></thead>
+      <tbody>
+        <tr><td>1. Fetch</td><td>Downloads 1.5 GB of DfT collision records and the last five years of casualty and vehicle files, then loads them into a DuckDB database.</td><td>Python, requests, DuckDB</td></tr>
+        <tr><td>2. Boundaries</td><td>Queries the ONS Open Geography ArcGIS service for local authority boundaries.</td><td>REST API, GeoJSON</td></tr>
+        <tr><td>3. Panel</td><td>Aggregates collisions to local authority and quarter for the Wales evaluation.</td><td>SQL, pandas</td></tr>
+        <tr><td>4. Evaluation</td><td>Difference-in-differences and event study.</td><td>R, fixest</td></tr>
+        <tr><td>5. Model</td><td>Trains and explains the London cyclist severity model.</td><td>LightGBM, scikit-learn, SHAP</td></tr>
+        <tr><td>6. Queries</td><td>Runs every file in <code>analysis/sql</code>.</td><td>DuckDB SQL</td></tr>
+        <tr><td>7. APIs</td><td>Pulls World Bank indicators and ONS time series.</td><td>World Bank API, ONS API</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Yolwin Pariaton</span>
+    <span><a href="mailto:yolwinpariaton@gmail.com">yolwinpariaton@gmail.com</a> · <a href="https://www.linkedin.com/in/yolwin-pariaton-zurita-548867112/">LinkedIn</a> · <a href="https://github.com/yolwinpariaton">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

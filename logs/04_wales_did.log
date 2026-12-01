@@ -1,0 +1,23 @@
+Poisson estimation, Dep. Var.: casualties
+Observations: 4,065
+Fixed-effects: la_code: 271,  q_index: 15
+Standard-errors: Clustered (la_code) 
+            Estimate Std. Error  z value   Pr(>|z|)    
+wales:post -0.200808   0.049972 -4.01841 5.8592e-05 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Log-Likelihood: -14,650.5   Adj. Pseudo R2: 0.833444
+           BIC:  31,677.7     Squared Cor.: 0.972513
+Poisson estimation, Dep. Var.: casualties
+Observations: 8,130
+Fixed-effects: la_code^q_index: 4,065,  la_code^band: 542,
+ q_index^band: 30
+Standard-errors: Clustered (la_code) 
+                     Estimate Std. Error  z value   Pr(>|z|)    
+wales:post:low_road -0.284729    0.04142 -6.87419 6.2342e-12 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Log-Likelihood: -24,661.7   Adj. Pseudo R2: 0.799721
+           BIC:  91,062.7     Squared Cor.: 0.986809
+Error: unexpected ')' in ")"
+Execution halted

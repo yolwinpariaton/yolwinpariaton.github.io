@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When does a London cycling collision turn serious? | Yolwin Pariaton</title>
+  <meta name="description" content="Machine learning analysis of 25,707 cyclist casualties in London, 2021 to 2025: LightGBM, temporal validation and SHAP explanations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <script src="/assets/js/charts.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Yolwin Pariaton</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="article-head prose">
+    <p class="eyebrow">Machine learning · Road safety</p>
+    <h1>When does a London cycling collision turn serious?</h1>
+    <p class="lead">One in five cyclists injured on London's roads is killed or seriously injured. I trained a model on four years of police records to see which circumstances push a collision towards the serious end, then tested it on a year it had never seen.</p>
+    <div class="meta-row">
+      <div><strong>Methods</strong>Gradient boosting, temporal validation, SHAP</div>
+      <div><strong>Tools</strong>Python (LightGBM, scikit-learn, SHAP), DuckDB SQL</div>
+      <div><strong>Data</strong>DfT STATS19, London, 2021 to 2025</div>
+    </div>
+  </div>
+
+  <section class="summary">
+    <h2>Key findings</h2>
+    <ul>
+      <li>Of 25,707 cyclist casualties in London from 2021 to 2025, <strong>5,156 (20%) were killed or seriously injured</strong>. 40 died.</li>
+      <li>Age is the clearest human factor: risk rises steadily with age, and cyclists aged 66 to 75 face the highest risk of all.</li>
+      <li>Collisions with <strong>HGVs</strong>, with <strong>other cyclists</strong> and falls with <strong>no other vehicle</strong> are more likely to be serious than collisions with cars. Turning right is the riskiest manoeuvre.</li>
+      <li>Police records alone predict severity only modestly (AUC 0.65). The model's strongest signal is a gap in the records themselves, which says as much about how collisions are reported as about danger on the road.</li>
+    </ul>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">25,707</div><div class="l">cyclist casualties, 2021 to 2025</div></div>
+    <div class="kpi"><div class="v">20%</div><div class="l">killed or seriously injured</div></div>
+    <div class="kpi"><div class="v">0.65</div><div class="l">AUC on 2025, a year the model never saw</div></div>
+    <div class="kpi"><div class="v">1.6×</div><div class="l">KSI rate in the 20% of cases the model rates riskiest</div></div>
+  </div>
+
+  <figure>
+    <p class="fig-title">Where cyclists were killed or seriously injured</p>
+    <p class="fig-sub">Boroughs shaded by number of cyclists killed or seriously injured, 2021 to 2025. Orange dots: fatal collisions.</p>
+    <div class="chart" data-chart="ldn-map" role="img" aria-label="Map of London boroughs. Central boroughs such as Westminster, Southwark and Lambeth have the most serious casualties."></div>
+    <figcaption>Westminster (448), Southwark (405) and Lambeth (351) have the most serious casualties, mostly because that is where most cycling happens. Richmond upon Thames stands out the other way: fewer casualties, but a third of them serious. Source: DfT road safety open data.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>The question</h2>
+    <p>Transport for London and the boroughs decide where to spend on segregated lanes, junction redesigns and HGV rules. Counting collisions shows where cyclists get hurt. Knowing which circumstances make an injury serious shows which fixes save the most harm. This project uses only public data. It complements my research at LSE, which adds richer pre-crash data from other sources.</p>
+
+    <h2>Data and approach</h2>
+    <p>Each row is one injured cyclist, joined to the details of the collision (road, junction, light, weather, time) and the vehicles involved. From the vehicle records I work out who the cyclist collided with, taking the largest other vehicle involved. The outcome is whether the cyclist was killed or seriously injured (KSI).</p>
+    <p>The model is LightGBM, a gradient boosting method that handles categorical data well. To mimic real use, I trained it on 2021 to 2024 and tested it only on 2025. A random split would let the model learn from the future and flatter the results. I compared it against a logistic regression on the same features, and used SHAP values to explain what drives each prediction.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">What the model relies on</p>
+    <p class="fig-sub">Average impact of each feature on the predicted risk of death or serious injury, test year 2025.</p>
+    <div class="chart" data-chart="ldn-importance" role="img" aria-label="Bar chart of feature importance, with cyclist manoeuvre first and cyclist age second."></div>
+    <figcaption>SHAP values in log-odds. Larger bars mean the feature moves predictions more.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>A warning in the top feature</h2>
+    <p>The cyclist's manoeuvre comes out on top, but not only for the expected reasons. In almost half of slight injuries (48%), the police record does not say what the cyclist was doing. For serious injuries the figure is 27%. The likely reason is that serious collisions usually get an officer at the scene and a full report, while slight ones are more often reported later with fewer details.</p>
+    <p>So the model partly learns "this record is thin, so the injury was probably minor". That is accurate, but no use for road design. When I drop the two fields most affected, the test AUC falls from 0.65 to about 0.62. That remainder is the signal that comes from the road, the vehicles and the people involved. This is the kind of check that should come before any model is used for decisions.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Which circumstances raise or lower risk</p>
+    <p class="fig-sub">Average SHAP value for each category of the most important features. Orange: raises the risk of a serious outcome. Teal: lowers it. Categories with fewer than 40 cases are not shown.</p>
+    <div class="chart" data-chart="ldn-effects" role="img" aria-label="Faceted bar charts showing that turning right, older age bands and collisions with HGVs raise risk."></div>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Share killed or seriously injured, by the other party</p>
+    <p class="fig-sub">Raw rates with 95% confidence intervals, all years.</p>
+    <div class="chart" data-chart="ldn-rates" role="img" aria-label="Dot plot: collisions with another cyclist, no other vehicle and HGVs have the highest serious injury rates, cars the lowest."></div>
+    <figcaption>Cars account for 18,458 of the casualties but have the lowest serious share (19%). With HGVs it is 28%. Collisions with another cyclist (31%) and solo falls (29%) look worse partly because minor ones rarely get reported to the police at all.</figcaption>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Casualties by hour of day</p>
+    <p class="fig-sub">All cyclist casualties (grey) and those killed or seriously injured (teal).</p>
+    <div class="chart" data-chart="ldn-hours" role="img" aria-label="Bar chart: casualties peak at 8am and 5 to 6pm."></div>
+    <figcaption>Most casualties happen at rush hour, but a larger share of late-night casualties are serious: 27% between 11pm and 4am, against 19% at 8am.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>How good is the model?</h2>
+    <table class="data">
+      <thead><tr><th>Model (tested on 2025)</th><th class="num">ROC AUC</th><th class="num">Average precision</th></tr></thead>
+      <tbody>
+        <tr><td>LightGBM, all features</td><td class="num">0.651</td><td class="num">0.315</td></tr>
+        <tr><td>Logistic regression, all features</td><td class="num">0.651</td><td class="num">0.317</td></tr>
+        <tr><td>LightGBM, without the two reporting-sensitive fields</td><td class="num">0.615</td><td class="num">0.294</td></tr>
+        <tr><td>No model (share of KSI in 2025)</td><td class="num">0.500</td><td class="num">0.212</td></tr>
+      </tbody>
+    </table>
+    <p>Two things stand out. First, gradient boosting does no better than logistic regression here: both score 0.651. Police records hold few strong interactions for a complex model to find, so the simpler, more transparent model would be the sensible choice in practice. Second, the ceiling is low. The 20% of 2025 casualties the model rated riskiest had a serious injury rate of 34%, against 21% overall. That helps with prioritising, but it is far from a reliable prediction. Better predictions need data the police form does not collect, such as street design, traffic speeds and cycling volumes. That is the gap my LSE research tries to close.</p>
+
+    <h2>What this means for policy</h2>
+    <ol>
+      <li><strong>Prioritise right turns and HGV exposure.</strong> Junction designs that protect cyclists turning right, such as protected junctions and separate signal phases, and continued enforcement of HGV safety standards target the circumstances with the worst outcomes.</li>
+      <li><strong>Design for older cyclists.</strong> The same collision is more likely to seriously injure an older rider. Routes that suit older and less confident cyclists should be judged on severity, not just on collision counts.</li>
+      <li><strong>Don't ignore outer boroughs.</strong> Richmond has a third as many casualties as Westminster but a much higher serious share. Faster roads and leisure cycling may explain this, and a casualty count alone would miss it.</li>
+      <li><strong>Fix the records.</strong> Half of slight injuries have no manoeuvre recorded. Better reporting forms, including for online reports, would make every analysis of this data more reliable.</li>
+    </ol>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Only injuries reported to the police are included. Minor injuries, especially single-cyclist falls, are heavily under-reported.</li>
+      <li>There is no exposure data, so the map shows where serious injuries happen, not where cycling is most dangerous per kilometre.</li>
+      <li>SHAP values describe the model, not causes. Older age raises predicted risk, but the reason may be frailty, the type of trip or the type of road.</li>
+    </ul>
+
+    <h2>Reproduce it</h2>
+    <p>The full analysis is one <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/analysis/05_london_cyclists.py">Python script</a>. It runs on GitHub Actions after the data download step, and rebuilds the model and every chart on this page.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>Department for Transport, <a href="https://www.gov.uk/government/statistical-data-sets/road-safety-open-data">Road safety open data (STATS19)</a>: collisions, casualties and vehicles, last five years</li>
+      <li>Office for National Statistics, <a href="https://geoportal.statistics.gov.uk/">Open Geography Portal</a>, borough boundaries (December 2024)</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Yolwin Pariaton</span>
+    <span><a href="mailto:yolwinpariaton@gmail.com">yolwinpariaton@gmail.com</a> · <a href="https://www.linkedin.com/in/yolwin-pariaton-zurita-548867112/">LinkedIn</a> · <a href="https://github.com/yolwinpariaton">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

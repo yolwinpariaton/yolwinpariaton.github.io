@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did Wales' 20mph limit make roads safer? | Yolwin Pariaton</title>
+  <meta name="description" content="Difference-in-differences evaluation of Wales' 20mph default speed limit using DfT police collision records, 2016 to 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <script src="/assets/js/charts.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Yolwin Pariaton</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="article-head prose">
+    <p class="eyebrow">Impact evaluation · Road safety</p>
+    <h1>Did Wales' 20mph limit make roads safer?</h1>
+    <p class="lead">On 17 September 2023 Wales cut the default speed limit on residential roads from 30mph to 20mph. Using two full years of police data since then, I estimate what changed compared with England, on the roads that switched to 20mph and on the roads that did not.</p>
+    <div class="meta-row">
+      <div><strong>Methods</strong>Difference-in-differences, event study, Poisson fixed effects</div>
+      <div><strong>Tools</strong>R (fixest), Python, DuckDB SQL, GitHub Actions</div>
+      <div><strong>Data</strong>DfT STATS19, 2016 to 2025</div>
+    </div>
+  </div>
+
+  <section class="summary">
+    <h2>Key findings</h2>
+    <ul>
+      <li>On roads with a limit of 30mph or less, casualties fell by an estimated <strong>18%</strong> relative to England (95% confidence interval: 10% to 26%). That is about <strong>400 fewer casualties a year</strong>.</li>
+      <li>On faster Welsh roads, where the limit did not change, casualties <strong>rose by 9%</strong> relative to England (2% to 16%). Some traffic, and some risk, may have moved there.</li>
+      <li>Across all roads the net fall is about <strong>5%</strong>, or roughly 230 casualties a year, and is not statistically certain.</li>
+      <li>There is no clear change yet in fatal and serious collisions.</li>
+    </ul>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">−18%</div><div class="l">casualties on 20/30mph roads, relative to England</div></div>
+    <div class="kpi"><div class="v">~400</div><div class="l">fewer casualties a year on those roads</div></div>
+    <div class="kpi"><div class="v">+9%</div><div class="l">casualties on faster roads, where the limit did not change</div></div>
+    <div class="kpi"><div class="v">−5%</div><div class="l">net change across all roads (not significant)</div></div>
+  </div>
+
+  <div class="prose">
+    <h2>The question</h2>
+    <p>The 20mph default was one of the most debated policies in recent Welsh politics. Supporters pointed to fewer collisions. Critics said casualties had been falling for years anyway, across Britain, so a simple before and after comparison proves little.</p>
+    <p>That criticism is fair. A credible answer needs a comparison group: places that went through the same post-pandemic recovery, the same cost of living squeeze and the same changes in driving habits, but kept their speed limits. England is the natural candidate.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Casualties on roads with a limit of 30mph or less</p>
+    <p class="fig-sub">Quarterly, indexed to the 2022 average = 100. Shaded band: 2020 and 2021, left out of the analysis.</p>
+    <div class="chart" data-chart="wales-trend" role="img" aria-label="Line chart: Wales falls faster than England before 2020, the two move together in 2022 and 2023, then Wales drops below England from late 2023."></div>
+    <figcaption>Source: Department for Transport, road safety open data (STATS19). Wales: 22 local authorities. England: 249 districts with consistent boundaries, excluding London.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>A problem with the obvious comparison</h2>
+    <p>The chart shows something that matters a lot here. Before 2020, casualties in Wales were falling faster than in England. The two countries only moved together after the pandemic. A model that used 2016 to 2019 as the "before" period would wrongly credit the 20mph limit with a fall that had already happened. My first version did exactly that and gave a 27% effect. That figure is too high.</p>
+    <p>So the main estimate uses 2022 to mid-2023 as the baseline, when Wales and England were on the same path. As a check, I also put the earlier years back in with a separate trend for Wales. That gives a similar answer (−15%).</p>
+
+    <h2>Approach</h2>
+    <p>I built a panel of every Welsh local authority and every English district with stable boundaries, with one row per area and quarter. Each row counts the casualties on roads with a limit of 30mph or less (the roads the policy covered) and, separately, on faster roads.</p>
+    <p>The model is a Poisson regression with area and quarter fixed effects. Area effects absorb permanent differences between places, such as population and road length. Quarter effects absorb anything that hit both countries at once, such as seasons or fuel prices. What remains is the change in Wales after September 2023 over and above the change in England. Standard errors are clustered by local authority. The third quarter of 2023 is left out because the limit changed part way through it, and London is left out of the comparison group because its roads are so different. Including London gives −16%.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Quarter by quarter: Wales compared with England</p>
+    <p class="fig-sub">Event study estimates with 95% confidence intervals, roads of 30mph or less. Each point is the gap between Wales and England in that quarter, relative to the second quarter of 2023.</p>
+    <div class="chart" data-chart="wales-event" role="img" aria-label="Event study chart: estimates are positive before 2020, close to zero in 2022 and 2023, and between minus 17 and minus 24 percent after the change."></div>
+    <figcaption>Before 2020 Wales sits well above zero, which is the earlier divergence. In 2022 and early 2023 the estimates are close to zero. From late 2023 every quarter is 17% to 24% below.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>What happened on faster roads?</h2>
+    <p>I first included roads above 30mph as a placebo. Their limit did not change, so if something else were driving the fall, such as less traffic in Wales overall, they should have fallen too. They did not fall. They rose by 9% relative to England, and the increase is statistically significant.</p>
+    <p>One plausible explanation is displacement. If some drivers now prefer faster A roads to residential streets, traffic and collisions shift with them. Without traffic counts by road type I cannot confirm this, but it changes the policy question. The safety gain on residential streets is real. The net gain across the whole network is smaller and not statistically certain.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Estimated effect under different specifications</p>
+    <p class="fig-sub">Percentage change relative to England, with 95% confidence intervals. Grey: estimates that are biased or rest on an assumption the data does not support.</p>
+    <div class="chart" data-chart="wales-robust" role="img" aria-label="Forest plot: estimates for 30mph roads between minus 15 and minus 18 percent, faster roads plus 9 percent, all roads minus 5 percent."></div>
+    <figcaption>The triple difference compares slow and fast roads within each area. It would be the strongest design if faster roads were unaffected, but they were not, so it overstates the effect.</figcaption>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Change by local authority</p>
+    <p class="fig-sub">Casualties on roads of 30mph or less: yearly average for 2024 and 2025 compared with 2022.</p>
+    <div class="chart" data-chart="wales-map" role="img" aria-label="Map of Welsh local authorities. Most show falls, the largest above 40 percent."></div>
+    <figcaption>Raw changes, not causal estimates. Small areas have few casualties, so their percentages move a lot from year to year.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>Checking the data</h2>
+    <p>To check the pipeline, I compared my figures with the Welsh Government's own release. For the first twelve months after the change (October 2023 to September 2024), my count gives 4,021 casualties on all Welsh roads, 11.9% fewer than a year before. The Welsh Government's provisional statistics reported 3,938 and a 14% fall. The gap is what you would expect between provisional figures and the final DfT data used here.</p>
+
+    <h2>What this means for policy</h2>
+    <ol>
+      <li><strong>Residential streets are safer, so keep the default.</strong> An 18% fall in casualties on the roads that changed is a solid result for a single measure.</li>
+      <li><strong>Watch the faster roads.</strong> The rise on roads above 30mph needs attention. Traffic counts on the main routes around towns would show whether traffic has moved, and targeted safety work on those routes could protect the net gain.</li>
+      <li><strong>Use casualty data in reviews of individual roads.</strong> Since the revised guidance of July 2024, councils have started returning some roads to 30mph. Local collision records can show which roads can go back up without losing the gains, and whether doing so eases pressure on faster roads.</li>
+      <li><strong>Report the net effect alongside the headline.</strong> Counting only the roads that changed overstates the benefit to the whole network. Evaluations of 20mph schemes in England should look at nearby faster roads too.</li>
+    </ol>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Police records miss injuries never reported to the police, especially minor ones.</li>
+      <li>There is no quarterly traffic data by local authority and road type, so displacement is a likely explanation, not a proven one.</li>
+      <li>The baseline is six quarters long. That is enough to see the two countries moving together, but a longer clean baseline would be better.</li>
+      <li>Dyfed-Powys Police changed how it records injury severity in May 2023. This affects severity, not the casualty counts used in the main model.</li>
+      <li>A small number of English districts are left out because local government reorganisation changed their codes during the period.</li>
+    </ul>
+
+    <h2>Reproduce it</h2>
+    <p>Everything runs from raw data on GitHub Actions: <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/analysis/01_fetch_stats19.py">download and load into DuckDB</a> (Python), <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/analysis/03_wales_panel.py">build the panel</a> (SQL and pandas), and <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/analysis/04_wales_did.R">estimate the models</a> (R, fixest).</p>
+
+    <details>
+      <summary>Main models in R</summary>
+      <pre class="code"># roads of 30mph or less, baseline 2022 Q1 to 2023 Q2
+m_main &lt;- fepois(casualties ~ wales:post | la_code + q_index,
+                 data = main_sample, cluster = ~la_code)
+
+# longer baseline with a Wales-specific linear trend
+m_trend &lt;- fepois(casualties ~ wales:post + wales_trend | la_code + q_index,
+                  data = long_sample, cluster = ~la_code)
+
+# event study, reference quarter 2023 Q2
+es &lt;- fepois(casualties ~ i(rel, wales, ref = -2) | la_code + q_index,
+             data = long_sample, cluster = ~la_code)</pre>
+    </details>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>Department for Transport, <a href="https://www.gov.uk/government/statistical-data-sets/road-safety-open-data">Road safety open data (STATS19)</a>, collisions 1979 to 2025</li>
+      <li>Welsh Government, <a href="https://www.gov.wales/police-recorded-road-collisions-july-september-2024-provisional-html">Police recorded road collisions: July to September 2024 (provisional)</a></li>
+      <li>Welsh Government, <a href="https://www.gov.wales/introducing-20mph-speed-limits">Introducing 20mph speed limits</a>, including the July 2024 guidance for highway authorities</li>
+      <li>Office for National Statistics, <a href="https://geoportal.statistics.gov.uk/">Open Geography Portal</a>, local authority boundaries (December 2024)</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Yolwin Pariaton</span>
+    <span><a href="mailto:yolwinpariaton@gmail.com">yolwinpariaton@gmail.com</a> · <a href="https://www.linkedin.com/in/yolwin-pariaton-zurita-548867112/">LinkedIn</a> · <a href="https://github.com/yolwinpariaton">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three paths of urbanisation in Latin America | Yolwin Pariaton</title>
+  <meta name="description" content="A typology of urban development in Latin America from World Bank data, using k-means clustering, with implications for housing and land policy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <script src="/assets/js/charts.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Yolwin Pariaton</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="article-head prose">
+    <p class="eyebrow">Clustering · Urban policy</p>
+    <h1>Three paths of urbanisation in Latin America</h1>
+    <p class="lead">Latin America is one of the most urbanised regions in the world, but its countries got there in very different ways. I grouped 20 countries by how urban, how rich, how unequal and how informally housed they are, to show that housing and land policy cannot be one size fits all.</p>
+    <div class="meta-row">
+      <div><strong>Methods</strong>k-means clustering, silhouette scores, PCA</div>
+      <div><strong>Tools</strong>Python (pandas, scikit-learn), World Bank API, Vega-Lite</div>
+      <div><strong>Data</strong>World Development Indicators, 1990 to 2025</div>
+    </div>
+  </div>
+
+  <section class="summary">
+    <h2>Key findings</h2>
+    <ul>
+      <li>Eight countries, including Peru, Bolivia and Ecuador, combine <strong>lower incomes with widespread informal housing</strong>: on average 36% of urban residents live in slums, and cities there are still growing by about 2% a year.</li>
+      <li>Nine countries, including Chile, Mexico, Argentina and Uruguay, are <strong>urban, richer and mostly formally housed</strong>. Their challenge is affordability and the use of land inside cities, not new informal growth.</li>
+      <li>Brazil, Colombia and Panama form a third group. They are as urban and as rich as the second group but <strong>far more unequal</strong>, with Gini indices around 50 or higher.</li>
+    </ul>
+  </section>
+
+  <figure>
+    <p class="fig-title">Three groups of countries</p>
+    <p class="fig-sub">k-means clustering on urban share, urban growth, income, informal housing and inequality. Hover for each country's figures.</p>
+    <div class="chart" data-chart="latam-map" role="img" aria-label="Map of Latin America with countries coloured by group."></div>
+    <figcaption>Countries with fewer than one million people are left out, as are those with too many missing indicators (for example Venezuela and Cuba). Source: World Bank, World Development Indicators.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>Why a typology?</h2>
+    <p>Regional averages hide a lot. Eight in ten people in Latin America and the Caribbean now live in cities, up from seven in ten in 1990. But "urban" means a gated suburb in Santiago as much as a hillside settlement in Tegucigalpa. Policies designed for one are often wrong for the other.</p>
+    <p>Grouping countries by several indicators at once gives a more useful starting point for regional work. A development bank or UN agency can tailor its advice by group rather than by region or by country one at a time.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Urban population since 1990</p>
+    <p class="fig-sub">Share of the population living in urban areas, largest economies and regional average (dashed).</p>
+    <div class="chart" data-chart="latam-trend" role="img" aria-label="Line chart of urban population share from 1990, all countries rising, Peru fastest."></div>
+    <figcaption>Peru urbanised fastest of the six, from 69% in 1990 to 86% in 2025. Argentina was already 87% urban in 1990.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>Method</h2>
+    <p>The pipeline pulls five indicators for every country in the region from the World Bank API. For each country it takes the latest value from 2015 onwards. For urban growth it takes the average since 2015, which is steadier than any one year. Income enters in logs, and each variable is standardised so that no single unit dominates.</p>
+    <p>I ran k-means for two to six groups and compared silhouette scores. Two and three groups score almost the same (0.29 and 0.28). I kept three, because the third group separates on a variable that matters for policy: inequality. The silhouette scores are modest, so these groups describe tendencies rather than sharp borders. Three missing values (the Gini index for Haiti, Nicaragua and Trinidad and Tobago) were filled with the median.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Urban share and informal housing</p>
+    <p class="fig-sub">Each point is a country, coloured by group.</p>
+    <div class="chart" data-chart="latam-scatter" role="img" aria-label="Scatter plot of urban share against slum share by country."></div>
+    <figcaption>The first group sits high on informal housing at every level of urbanisation. Peru stands out: 86% urban, yet 45% of urban residents live in slums.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>The three groups</h2>
+  </div>
+  <table class="data">
+    <thead><tr><th>Group</th><th>Countries</th><th class="num">Urban %</th><th class="num">Urban growth %/yr</th><th class="num">GDP per person (PPP $)</th><th class="num">In slums %</th><th class="num">Gini</th></tr></thead>
+    <tbody>
+      <tr><td>Less urban, lower income, widespread informal housing</td><td>Bolivia, Ecuador, Guatemala, Haiti, Honduras, Nicaragua, Paraguay, Peru</td><td class="num">65</td><td class="num">2.0</td><td class="num">11,100</td><td class="num">36</td><td class="num">43.5</td></tr>
+      <tr><td>Urban, higher income, little informal housing</td><td>Argentina, Chile, Costa Rica, Dominican Republic, El Salvador, Jamaica, Mexico, Trinidad and Tobago, Uruguay</td><td class="num">78</td><td class="num">0.8</td><td class="num">24,600</td><td class="num">9</td><td class="num">41.7</td></tr>
+      <tr><td>Urban, higher income, highly unequal</td><td>Brazil, Colombia, Panama</td><td class="num">78</td><td class="num">1.3</td><td class="num">25,400</td><td class="num">14</td><td class="num">51.5</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Group averages. Most recent values: slum share mostly 2022, Gini mostly 2023 to 2025.</p>
+
+  <div class="prose">
+    <h2>What it means for housing and land policy</h2>
+    <p>These are my own conclusions from the typology. They point to where each group's policy effort should go first.</p>
+    <ol>
+      <li><strong>Group one: get ahead of growth.</strong> Cities here still add people quickly, and informal settlement is how many of them find a home. Serviced land released ahead of demand, simple titling and basic infrastructure in existing settlements cost far less than upgrading later.</li>
+      <li><strong>Group two: use the land cities already have.</strong> With slow growth and little informality, the issue is affordability. Vacant and underused land inside cities, along with rules that block density, deserve the attention. This is the question I worked on for the UN in Chile, Mexico and Colombia.</li>
+      <li><strong>Group three: target the gaps within cities.</strong> Average figures look like group two, but inequality is much higher. Investment in transport links and services for peripheral neighbourhoods, and tools such as inclusionary zoning, address the divide directly.</li>
+    </ol>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Countries define "urban" differently, so urban shares are not perfectly comparable.</li>
+      <li>Slum estimates come from modelled UN-Habitat data and some look low, for example Jamaica (under 1%) and Nicaragua (6%). Treat individual values with care.</li>
+      <li>National averages hide large differences between cities. A city-level version would be the natural next step.</li>
+    </ul>
+
+    <h2>Reproduce it</h2>
+    <p>The <a href="https://github.com/yolwinpariaton/yolwinpariaton.github.io/blob/main/analysis/07_latam_worldbank.py">Python script</a> calls the World Bank API, builds the indicator table, chooses the number of groups and writes the results. It runs every month, so the groups update as new data comes out.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>World Bank, <a href="https://api.worldbank.org/v2/country/LCN/indicator/SP.URB.TOTL.IN.ZS?format=json">Indicators API</a> (example query): SP.URB.TOTL.IN.ZS, SP.URB.GROW, NY.GDP.PCAP.PP.KD, EN.POP.SLUM.UR.ZS, SI.POV.GINI, SP.POP.TOTL</li>
+      <li>Natural Earth country boundaries via <a href="https://github.com/vega/vega-datasets">vega-datasets</a> (world-110m)</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Yolwin Pariaton</span>
+    <span><a href="mailto:yolwinpariaton@gmail.com">yolwinpariaton@gmail.com</a> · <a href="https://www.linkedin.com/in/yolwin-pariaton-zurita-548867112/">LinkedIn</a> · <a href="https://github.com/yolwinpariaton">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
