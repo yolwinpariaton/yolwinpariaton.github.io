@@ -82,7 +82,7 @@
   <div class="prose">
     <h2>A warning in the top feature</h2>
     <p>The cyclist's manoeuvre comes out on top, but not only for the expected reasons. In almost half of slight injuries (48%), the police record does not say what the cyclist was doing. For serious injuries the figure is 27%. The likely reason is that serious collisions usually get an officer at the scene and a full report, while slight ones are more often reported later with fewer details.</p>
-    <p>So the model partly learns "this record is thin, so the injury was probably minor". That is accurate, but no use for road design. When I drop the two fields most affected, the test AUC falls from 0.65 to 0.62. That remainder is the signal that comes from the road, the vehicles and the people involved. This is the kind of check that should come before any model is used for decisions.</p>
+    <p>So the model partly learns "this record is thin, so the injury was probably minor". That is accurate, but no use for road design. When I drop the two fields most affected, the test AUC falls from 0.65 to about 0.62. That remainder is the signal that comes from the road, the vehicles and the people involved. This is the kind of check that should come before any model is used for decisions.</p>
   </div>
 
   <figure>
@@ -110,13 +110,13 @@
     <table class="data">
       <thead><tr><th>Model (tested on 2025)</th><th class="num">ROC AUC</th><th class="num">Average precision</th></tr></thead>
       <tbody>
-        <tr><td>LightGBM, all features</td><td class="num">0.653</td><td class="num">0.318</td></tr>
+        <tr><td>LightGBM, all features</td><td class="num">0.651</td><td class="num">0.315</td></tr>
         <tr><td>Logistic regression, all features</td><td class="num">0.651</td><td class="num">0.317</td></tr>
         <tr><td>LightGBM, without the two reporting-sensitive fields</td><td class="num">0.615</td><td class="num">0.294</td></tr>
         <tr><td>No model (share of KSI in 2025)</td><td class="num">0.500</td><td class="num">0.212</td></tr>
       </tbody>
     </table>
-    <p>Two things stand out. First, gradient boosting does no better than logistic regression here. Police records hold few strong interactions for a complex model to find, so the simpler, more transparent model would be the sensible choice in practice. Second, the ceiling is low. The 20% of 2025 casualties the model rated riskiest had a serious injury rate of 33%, against 21% overall. That helps with prioritising, but it is far from a reliable prediction. Better predictions need data the police form does not collect, such as street design, traffic speeds and cycling volumes. That is the gap my LSE research tries to close.</p>
+    <p>Two things stand out. First, gradient boosting does no better than logistic regression here: both score 0.651. Police records hold few strong interactions for a complex model to find, so the simpler, more transparent model would be the sensible choice in practice. Second, the ceiling is low. The 20% of 2025 casualties the model rated riskiest had a serious injury rate of 34%, against 21% overall. That helps with prioritising, but it is far from a reliable prediction. Better predictions need data the police form does not collect, such as street design, traffic speeds and cycling volumes. That is the gap my LSE research tries to close.</p>
 
     <h2>What this means for policy</h2>
     <ol>
